@@ -391,11 +391,11 @@ Image Symbol Table
     [Anonymous Symbol]                       0x08000910   Section        0  dma.o(.text.dma2_init)
     [Anonymous Symbol]                       0x08000a2c   Section        0  fuel_pump.o(.text.fuel_pmp_set)
     [Anonymous Symbol]                       0x08000af4   Section        0  main.o(.text.main)
-    [Anonymous Symbol]                       0x08000e10   Section        0  pio.o(.text.pio_init)
-    [Anonymous Symbol]                       0x08000f6c   Section        0  tim.o(.text.tim_en)
-    [Anonymous Symbol]                       0x08000fc8   Section        0  tim.o(.text.tim_init)
-    $v0                                      0x08001368   Number         0  fpinit.o(x$fpl$fpinit)
-    x$fpl$fpinit                             0x08001368   Section       26  fpinit.o(x$fpl$fpinit)
+    [Anonymous Symbol]                       0x08000e20   Section        0  pio.o(.text.pio_init)
+    [Anonymous Symbol]                       0x08000f7c   Section        0  tim.o(.text.tim_en)
+    [Anonymous Symbol]                       0x08000fd8   Section        0  tim.o(.text.tim_init)
+    $v0                                      0x08001378   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$fpinit                             0x08001378   Section       26  fpinit.o(x$fpl$fpinit)
     .bss                                     0x20000028   Section       96  libspace.o(.bss)
     Heap_Mem                                 0x20000450   Data         512  startup_stm32f401xc.o(HEAP)
     HEAP                                     0x20000450   Section      512  startup_stm32f401xc.o(HEAP)
@@ -579,24 +579,24 @@ Image Symbol Table
     dma2_en                                  0x080008ed   Thumb Code    34  dma.o(.text.dma2_en)
     dma2_init                                0x08000911   Thumb Code   282  dma.o(.text.dma2_init)
     fuel_pmp_set                             0x08000a2d   Thumb Code   188  fuel_pump.o(.text.fuel_pmp_set)
-    main                                     0x08000af5   Thumb Code   784  main.o(.text.main)
-    pio_init                                 0x08000e11   Thumb Code   346  pio.o(.text.pio_init)
-    tim_en                                   0x08000f6d   Thumb Code    92  tim.o(.text.tim_en)
-    tim_init                                 0x08000fc9   Thumb Code   920  tim.o(.text.tim_init)
-    _fp_init                                 0x08001369   Thumb Code    26  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x08001381   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x08001381   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    ENGIN_CFG                                0x08001384   Data        2240  engine_cfg.o(.rodata.ENGIN_CFG)
-    HRDW_DEBOUNCE                            0x08001c44   Data           4  sys_cfg.o(.rodata.HRDW_DEBOUNCE)
-    TIM10_FREQ                               0x08001c48   Data           4  sys_cfg.o(.rodata.TIM10_FREQ)
-    TIM10_T_ON                               0x08001c4c   Data           4  sys_cfg.o(.rodata.TIM10_T_ON)
-    TIM1_FREQ                                0x08001c50   Data           4  sys_cfg.o(.rodata.TIM1_FREQ)
-    TIM2_FREQ                                0x08001c54   Data           4  sys_cfg.o(.rodata.TIM2_FREQ)
-    TIM3_FREQ                                0x08001c58   Data           4  sys_cfg.o(.rodata.TIM3_FREQ)
-    TIM4_FREQ                                0x08001c5c   Data           4  sys_cfg.o(.rodata.TIM4_FREQ)
-    TIM5_FREQ                                0x08001c60   Data           4  sys_cfg.o(.rodata.TIM5_FREQ)
-    Region$$Table$$Base                      0x08001c64   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08001c84   Number         0  anon$$obj.o(Region$$Table)
+    main                                     0x08000af5   Thumb Code   800  main.o(.text.main)
+    pio_init                                 0x08000e21   Thumb Code   346  pio.o(.text.pio_init)
+    tim_en                                   0x08000f7d   Thumb Code    92  tim.o(.text.tim_en)
+    tim_init                                 0x08000fd9   Thumb Code   920  tim.o(.text.tim_init)
+    _fp_init                                 0x08001379   Thumb Code    26  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x08001391   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x08001391   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    ENGIN_CFG                                0x08001394   Data        2240  engine_cfg.o(.rodata.ENGIN_CFG)
+    HRDW_DEBOUNCE                            0x08001c54   Data           4  sys_cfg.o(.rodata.HRDW_DEBOUNCE)
+    TIM10_FREQ                               0x08001c58   Data           4  sys_cfg.o(.rodata.TIM10_FREQ)
+    TIM10_T_ON                               0x08001c5c   Data           4  sys_cfg.o(.rodata.TIM10_T_ON)
+    TIM1_FREQ                                0x08001c60   Data           4  sys_cfg.o(.rodata.TIM1_FREQ)
+    TIM2_FREQ                                0x08001c64   Data           4  sys_cfg.o(.rodata.TIM2_FREQ)
+    TIM3_FREQ                                0x08001c68   Data           4  sys_cfg.o(.rodata.TIM3_FREQ)
+    TIM4_FREQ                                0x08001c6c   Data           4  sys_cfg.o(.rodata.TIM4_FREQ)
+    TIM5_FREQ                                0x08001c70   Data           4  sys_cfg.o(.rodata.TIM5_FREQ)
+    Region$$Table$$Base                      0x08001c74   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08001c94   Number         0  anon$$obj.o(Region$$Table)
     fp_pid                                   0x20000000   Data          36  main.o(.data.fp_pid)
     pds                                      0x20000024   Data           1  main.o(.data.pds)
     __libspace_start                         0x20000028   Data          96  libspace.o(.bss)
@@ -628,9 +628,9 @@ Memory Map of the image
 
   Image Entry point : 0x080004c1
 
-  Load Region LR_1 (Base: 0x08000000, Size: 0x00001cac, Max: 0xffffffff, ABSOLUTE)
+  Load Region LR_1 (Base: 0x08000000, Size: 0x00001cbc, Max: 0xffffffff, ABSOLUTE)
 
-    Execution Region ER_RO (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001c84, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_RO (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001c94, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -718,40 +718,40 @@ Memory Map of the image
     0x08000910   0x08000910   0x0000011a   Code   RO           61    .text.dma2_init     dma.o
     0x08000a2a   0x08000a2a   0x00000002   PAD
     0x08000a2c   0x08000a2c   0x000000c8   Code   RO          111    .text.fuel_pmp_set  fuel_pump.o
-    0x08000af4   0x08000af4   0x0000031c   Code   RO            2    .text.main          main.o
-    0x08000e10   0x08000e10   0x0000015a   Code   RO           72    .text.pio_init      pio.o
-    0x08000f6a   0x08000f6a   0x00000002   PAD
-    0x08000f6c   0x08000f6c   0x0000005c   Code   RO           83    .text.tim_en        tim.o
-    0x08000fc8   0x08000fc8   0x000003a0   Code   RO           81    .text.tim_init      tim.o
-    0x08001368   0x08001368   0x0000001a   Code   RO          259    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x08001382   0x08001382   0x00000002   PAD
-    0x08001384   0x08001384   0x000008c0   Data   RO          124    .rodata.ENGIN_CFG   engine_cfg.o
-    0x08001c44   0x08001c44   0x00000004   Data   RO          131    .rodata.HRDW_DEBOUNCE  sys_cfg.o
-    0x08001c48   0x08001c48   0x00000004   Data   RO          137    .rodata.TIM10_FREQ  sys_cfg.o
-    0x08001c4c   0x08001c4c   0x00000004   Data   RO          138    .rodata.TIM10_T_ON  sys_cfg.o
-    0x08001c50   0x08001c50   0x00000004   Data   RO          132    .rodata.TIM1_FREQ   sys_cfg.o
-    0x08001c54   0x08001c54   0x00000004   Data   RO          133    .rodata.TIM2_FREQ   sys_cfg.o
-    0x08001c58   0x08001c58   0x00000004   Data   RO          134    .rodata.TIM3_FREQ   sys_cfg.o
-    0x08001c5c   0x08001c5c   0x00000004   Data   RO          135    .rodata.TIM4_FREQ   sys_cfg.o
-    0x08001c60   0x08001c60   0x00000004   Data   RO          136    .rodata.TIM5_FREQ   sys_cfg.o
-    0x08001c64   0x08001c64   0x00000020   Data   RO          334    Region$$Table       anon$$obj.o
+    0x08000af4   0x08000af4   0x0000032c   Code   RO            2    .text.main          main.o
+    0x08000e20   0x08000e20   0x0000015a   Code   RO           72    .text.pio_init      pio.o
+    0x08000f7a   0x08000f7a   0x00000002   PAD
+    0x08000f7c   0x08000f7c   0x0000005c   Code   RO           83    .text.tim_en        tim.o
+    0x08000fd8   0x08000fd8   0x000003a0   Code   RO           81    .text.tim_init      tim.o
+    0x08001378   0x08001378   0x0000001a   Code   RO          259    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x08001392   0x08001392   0x00000002   PAD
+    0x08001394   0x08001394   0x000008c0   Data   RO          124    .rodata.ENGIN_CFG   engine_cfg.o
+    0x08001c54   0x08001c54   0x00000004   Data   RO          131    .rodata.HRDW_DEBOUNCE  sys_cfg.o
+    0x08001c58   0x08001c58   0x00000004   Data   RO          137    .rodata.TIM10_FREQ  sys_cfg.o
+    0x08001c5c   0x08001c5c   0x00000004   Data   RO          138    .rodata.TIM10_T_ON  sys_cfg.o
+    0x08001c60   0x08001c60   0x00000004   Data   RO          132    .rodata.TIM1_FREQ   sys_cfg.o
+    0x08001c64   0x08001c64   0x00000004   Data   RO          133    .rodata.TIM2_FREQ   sys_cfg.o
+    0x08001c68   0x08001c68   0x00000004   Data   RO          134    .rodata.TIM3_FREQ   sys_cfg.o
+    0x08001c6c   0x08001c6c   0x00000004   Data   RO          135    .rodata.TIM4_FREQ   sys_cfg.o
+    0x08001c70   0x08001c70   0x00000004   Data   RO          136    .rodata.TIM5_FREQ   sys_cfg.o
+    0x08001c74   0x08001c74   0x00000020   Data   RO          334    Region$$Table       anon$$obj.o
 
 
-    Execution Region ER_RW (Exec base: 0x20000000, Load base: 0x08001c84, Size: 0x00000028, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_RW (Exec base: 0x20000000, Load base: 0x08001c94, Size: 0x00000028, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08001c84   0x00000024   Data   RW           19    .data.fp_pid        main.o
-    0x20000024   0x08001ca8   0x00000001   Data   RW           18    .data.pds           main.o
+    0x20000000   0x08001c94   0x00000024   Data   RW           19    .data.fp_pid        main.o
+    0x20000024   0x08001cb8   0x00000001   Data   RW           18    .data.pds           main.o
 
 
-    Execution Region ER_ZI (Exec base: 0x20000028, Load base: 0x08001cac, Size: 0x00000a28, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_ZI (Exec base: 0x20000028, Load base: 0x08001cbc, Size: 0x00000a28, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
     0x20000028        -       0x00000060   Zero   RW          199    .bss                c_w.l(libspace.o)
     0x20000088        -       0x0000000e   Zero   RW           20    .bss.adc_scan       main.o
-    0x20000096   0x08001cac   0x00000002   PAD
+    0x20000096   0x08001cbc   0x00000002   PAD
     0x20000098        -       0x00000004   Zero   RW           21    .bss.crank_tmstp    main.o
     0x2000009c        -       0x00000004   Zero   RW           28    .bss.dt             main.o
     0x200000a0        -       0x00000020   Zero   RW           26    .bss.engine         main.o
@@ -761,17 +761,17 @@ Memory Map of the image
     0x20000200        -       0x00000001   Zero   RW           30    .bss.frp_rdy        main.o
     0x20000201        -       0x00000001   Zero   RW           15    .bss.ft_id          main.o
     0x20000202        -       0x00000001   Zero   RW           29    .bss.ft_rdy         main.o
-    0x20000203   0x08001cac   0x00000001   PAD
+    0x20000203   0x08001cbc   0x00000001   PAD
     0x20000204        -       0x00000100   Zero   RW           31    .bss.iat_his        main.o
     0x20000304        -       0x00000002   Zero   RW           24    .bss.loop_tmstp     main.o
-    0x20000306   0x08001cac   0x00000002   PAD
+    0x20000306   0x08001cbc   0x00000002   PAD
     0x20000308        -       0x00000100   Zero   RW           25    .bss.map_his        main.o
     0x20000408        -       0x00000020   Zero   RW           34    .bss.ot_his         main.o
     0x20000428        -       0x00000001   Zero   RW           17    .bss.ss             main.o
     0x20000429        -       0x00000001   Zero   RW           16    .bss.st_id          main.o
     0x2000042a        -       0x00000002   Zero   RW           23    .bss.tps_default    main.o
     0x2000042c        -       0x00000020   Zero   RW           22    .bss.tps_his        main.o
-    0x2000044c   0x08001cac   0x00000004   PAD
+    0x2000044c   0x08001cbc   0x00000004   PAD
     0x20000450        -       0x00000200   Zero   RW          144    HEAP                startup_stm32f401xc.o
     0x20000650        -       0x00000400   Zero   RW          143    STACK               startup_stm32f401xc.o
 
@@ -791,7 +791,7 @@ Image component sizes
          0          0       2240          0          0       1370   engine_cfg.o
        200         12          0          0          0       1333   fuel_pump.o
         26          0          0          0          0        355   linear_interpolation_1d.o
-      1204         16          0         37        959       7172   main.o
+      1220         16          0         37        959       7228   main.o
        162          0          0          0          0        501   pid.o
        346          0          0          0          0       1726   pio.o
         64         26        404          0       1536        888   startup_stm32f401xc.o
@@ -800,7 +800,7 @@ Image component sizes
       1020          8          0          0          0       2234   tim.o
 
     ----------------------------------------------------------------------
-      4236         62       2708         40       2504      26226   Object Totals
+      4252         62       2708         40       2504      26282   Object Totals
          0          0         32          0          0          0   (incl. Generated)
         20          0          0          3          9          0   (incl. Padding)
 
@@ -851,15 +851,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      4592         78       2708         40       2600      26698   Grand Totals
-      4592         78       2708         40       2600      26698   ELF Image Totals
-      4592         78       2708         40          0          0   ROM Totals
+      4608         78       2708         40       2600      26754   Grand Totals
+      4608         78       2708         40       2600      26754   ELF Image Totals
+      4608         78       2708         40          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 7300 (   7.13kB)
+    Total RO  Size (Code + RO Data)                 7316 (   7.14kB)
     Total RW  Size (RW Data + ZI Data)              2640 (   2.58kB)
-    Total ROM Size (Code + RO Data + RW Data)       7340 (   7.17kB)
+    Total ROM Size (Code + RO Data + RW Data)       7356 (   7.18kB)
 
 ==============================================================================
 

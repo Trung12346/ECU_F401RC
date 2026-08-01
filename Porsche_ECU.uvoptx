@@ -190,6 +190,11 @@
           <WinNumber>1</WinNumber>
           <ItemText>tps_his</ItemText>
         </Ww>
+        <Ww>
+          <count>8</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>ft_id</ItemText>
+        </Ww>
       </WatchWindow1>
       <MemoryWindow1>
         <Mm>

@@ -77,6 +77,7 @@ int main()
 	tps_default = (uint16_t)(avg_16(tps_his) + 15U); //error margin
 	loop_tmstp = TIM1->CNT;
 	
+	tim5_oc1en();
 	//main loop
 	for(;;)
 	{
