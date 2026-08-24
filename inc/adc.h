@@ -21,6 +21,11 @@ STATIC_INLINE float adc2v(uint16_t adc)
 	return (float) (adc / 4095.0f * 5.f);
 }
 
+STATIC_INLINE float adc2v_3d247(uint16_t adc)
+{
+	return (float) (adc / 4029.23f * 5.f); //non-critical function, i dont have the correct resistor value so this will calibrate the off-ratio R1 = 5400; R2 = 10000
+}
+
 //STATIC_INLINE uint16_t v2adc(float voltage)
 //{
 //	return (uint16_t) (voltage / 3.3f * 4095.0f);

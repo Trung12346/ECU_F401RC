@@ -3,6 +3,8 @@
 
 #include "main.h"
 
-extern void fuel_pmp_set(float pid_o);
+extern void fuel_pmp_set_pfm(float pid_o);
+
+extern void fuel_pmp_set_pwm(float pid_o);
 	
 #endif

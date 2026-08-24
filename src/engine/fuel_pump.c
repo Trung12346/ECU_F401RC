@@ -2,7 +2,7 @@
 #include "stm32f401xc.h"
 #include "sys_cfg.h"
 
-void fuel_pmp_set(float pid_o)
+void fuel_pmp_set_pfm(float pid_o)
 {
 	float T;
 	float arr;
@@ -22,6 +22,17 @@ void fuel_pmp_set(float pid_o)
 		arr = T * TIM10_FREQ;
 		
 		TIM10->ARR = (uint32_t)arr;
+		
+		TIM10->CCER |= (uint32_t)TIM_CCER_CC1E;
+	}
+}
+
+void fuel_pmp_set_pwm(float pid_o)
+{
+	if(pid_o == 0) TIM10->CCER &= ~(uint32_t)TIM_CCER_CC1E;
+	else 
+	{
+		TIM10->CCR1 = (uint32_t)(pid_o * TIM10->ARR);
 		
 		TIM10->CCER |= (uint32_t)TIM_CCER_CC1E;
 	}

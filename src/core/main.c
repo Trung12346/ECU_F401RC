@@ -91,7 +91,7 @@ int main()
 			map_v
 		);
 		
-		float frp_v = adc2v(avg_128(frp_his));
+		float frp_v = adc2v_3d247(avg_128(frp_his));
 		engine.FRP = lerp_1d(
 			ENGIN_CFG.FRP_MIN_VOLTG,
 			ENGIN_CFG.FRP_MAX_VOLTG,
@@ -115,7 +115,8 @@ int main()
 		);
 		
 		//update hardware
-		fuel_pmp_set(fp_pid.output);
+		//fuel_pmp_set_pfm(fp_pid.output);
+		fuel_pmp_set_pwm(fp_pid.output);
 		//fuel_pmp_set(0.4f);
 		//---------------
 		
