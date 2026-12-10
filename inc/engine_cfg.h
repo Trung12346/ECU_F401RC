@@ -23,6 +23,7 @@ typedef struct
 	float FRP_MAX_PRES;
 	float DISPMT;
 	uint32_t CYL_CNT;
+	float CR;
 	float CRK_SENSOR_OFST;
 	float CYL_OFST;
 	float IGT_MIN_RPM;

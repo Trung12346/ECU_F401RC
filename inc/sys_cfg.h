@@ -2,6 +2,7 @@
 #define SYS_CFG_H
 
 #include <stdint.h>
+#include "main.h"
 
 #define APB1_FREQ 42000000
 #define APB2_FREQ 84000000
@@ -20,6 +21,9 @@ extern const float TIM4_FREQ;
 extern const float TIM5_FREQ;
 extern const float TIM10_FREQ;
 
+extern const bool pfm_mode;
 extern const float TIM10_T_ON;
+extern const float FP_PWM_FREQ;
+extern const float FRP_HARD_FLOOR_CLAMP;
 
 #endif

@@ -47,15 +47,17 @@
 #define _IJT_FR 200.0f  //fuel injector flow rate at 100% duty cycle @ 3 bar (cc/min)
 #define _IJT_CONV 1.0f  //conversion rate to adapt to different fuel blend viscousity
 #define _IJT_IGT_DISABLED_CONV 0.1f  //conversion rate at IGNITION_DISABLED mode
-#define _MAP_MIN_VOLTG 0.25f
-#define _MAP_MAX_VOLTG 4.75f
+#define _MAP_MIN_VOLTG 0.5f
+#define _MAP_MAX_VOLTG 4.5f
 #define _MAP_MIN_PRES 20.0f
 #define _MAP_MAX_PRES 300.0f
-#define _FRP_MIN_VOLTG 0.3f
-#define _FRP_MAX_VOLTG 4.8f
+#define _FRP_MIN_VOLTG 0.5f
+#define _FRP_MAX_VOLTG 4.5f
 #define _FRP_MIN_PRES 0
 #define _FRP_MAX_PRES 500
-#define _DISPMT 392  //engine total displacement
+#define _DISPMT 0.392f  //engine total displacement
+#define _CYL_CNT 2U
+#define _CR 8.5f
 #define _CRK_SENSOR_OFST -45.0f  //crank sensor fall edge position relatively
 												 //to first cylinder TDC
 												 //note: first TDC after crank sensor signal will be determined as TDC of CS of cylinder 1 on software
@@ -89,6 +91,7 @@ const EngineConfig_t ENGIN_CFG = (EngineConfig_t)
 	.FRP_MAX_PRES = _FRP_MAX_PRES,
 	.DISPMT = _DISPMT,
 	.CYL_CNT = 2U,
+	.CR = _CR,
 	.CRK_SENSOR_OFST = _CRK_SENSOR_OFST,
 	.CYL_OFST = _CYL_OFST,
 	.IGT_MIN_RPM = _IGT_MIN_RPM,

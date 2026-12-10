@@ -6,7 +6,7 @@
 //TIM3 generates PWM and turned on/off by TIM2 interrupt request | 1kHz
 //TIM4 generates PWM controlling motor | 500kHz
 //TIM5 requests ADC sequence conversion periodically | 500kHz
-//TIM10 generates PFM controlling solenoid | 20kHz
+//TIM10 generates PFM/PWM controlling solenoid/propeller pump | 20kHz
 
 void tim_init(void)
 {
@@ -134,13 +134,20 @@ void tim_init(void)
 	TIM5->PSC = (uint32_t)(APB1_FREQ / TIM5_FREQ) - 0x1U;
 	TIM10->PSC = (uint32_t)(APB2_FREQ / TIM10_FREQ) - 0x1U;
 	
-	TIM2->ARR = (uint32_t)0xFFFFFFFFU;
-	TIM1->ARR = (uint32_t)0xFFFFU;
-	TIM3->ARR = (uint32_t)0x4U;
-	TIM4->ARR = (uint32_t)0x1F3U;
-	TIM5->ARR = (uint32_t)0x4E1U;
+	TIM2->ARR = (uint32_t)0xFFFFFFFFUL;
+	TIM1->ARR = (uint32_t)0xFFFFUL;
+	TIM3->ARR = (uint32_t)0x4UL;
+	TIM4->ARR = (uint32_t)0x1F3UL;
+	TIM5->ARR = (uint32_t)0x4E1UL;
+	if (pfm_mode)
+	{
+		TIM10->CCR1 = (uint32_t)(TIM10_T_ON * TIM10_FREQ);
+	} else
+	{
+		TIM10->ARR = (uint32_t)(TIM10_FREQ / FP_PWM_FREQ);
+		TIM10->CCER &= ~(uint32_t)TIM_CCER_CC1E;
+	}
 	
-	TIM10->CCR1 = (uint32_t)(TIM10_T_ON * TIM10_FREQ);
 	TIM5->CCR1 = (uint32_t)TIM5->ARR >> 1;
 	
 	TIM2->EGR = (uint32_t)TIM_EGR_UG;

@@ -12,9 +12,11 @@
 #include "pid.h"
 #include "interpolation.h"
 #include "fuel_pump.h"
+#include "3d_table_lookup.h"
 
 volatile uint16_t adc_scan[7];
 volatile uint32_t crank_tmstp;
+uint32_t prev_crank_tmstp = 0;
 const uint8_t ft_arr_size = 128;
 const uint8_t st_arr_size = 16;
 const uint8_t rpm_threshold = 100;
@@ -41,7 +43,7 @@ PIDModel_t fp_pid = (PIDModel_t)
 	.previous_error = 0.0f,
 	.setpoint = 300.0f,
 	.integral_max = 100.0f,
-	.integral_min = -100.0f,
+	.integral_min = -300.0f,
 	.output = 0.0f
 };
 bool ft_rdy;
@@ -49,9 +51,22 @@ bool frp_rdy;
 uint16_t loop_tmstp;
 float dt; //firmware for(;;) loop delta time
 
+uint16_t fp_suspend_tmstp;
+bool fp_is_suspended = false;
+
 uint16_t debug;
+
+LkUpHis_t VE_lkuphis = (LkUpHis_t){.ltst_cid = 0, .ltst_rid = 0};
+
+//math vars
+float MAF = 0.0f;
+float n_vol = 0.0f;
+
 int main()
 {
+	//compile time constants
+	const float precomp_MAF_equation_constant = (M_air * ENGIN_CFG.DISPMT) / R / 120;
+	
 	//configure hardware
 	core_clock_init();
 	pio_init();
@@ -81,6 +96,9 @@ int main()
 	//main loop
 	for(;;)
 	{
+		//process component parameters
+		dt = (float) (TIM1->CNT - loop_tmstp) / TIM1_FREQ;
+		
 		//update engine model
 		float map_v = avg_128(map_his);
 		engine.MAP = lerp_1d(
@@ -99,24 +117,33 @@ int main()
 			ENGIN_CFG.FRP_MAX_PRES,
 			frp_v
 		);
-		engine.TPS = avg_16(tps_his);
-		//engine.IAT = avg_16(iat_his);
-		//engine.ET1 = avg_16(et1_his);
-		//engine.ET2 = avg_16(et2_his);
-		//engine.OT = avg_16(ot_his);
-
-		//process component parameters
-		dt = (float) (TIM1->CNT - loop_tmstp) / TIM1_FREQ;
 		
 		fp_pid.output = pid(
 			&fp_pid,
 			engine.FRP,
 			dt
 		);
+		if (engine.FRP >= FRP_HARD_FLOOR_CLAMP)
+		{
+			TIM10->CCER &= ~(uint32_t)TIM_CCER_CC1E;
+		} else
+		{
+			fuel_pmp_set_pwm(fp_pid.output);
+		}
+		
+		engine.TPS = avg_16(tps_his);
+		//engine.IAT = avg_16(iat_his);
+		engine.ET1 = avg_16(et1_his);
+		engine.ET2 = avg_16(et2_his);
+		engine.OT = avg_16(ot_his);
+
+		
+		
+		
 		
 		//update hardware
 		//fuel_pmp_set_pfm(fp_pid.output);
-		fuel_pmp_set_pwm(fp_pid.output);
+		
 		//fuel_pmp_set(0.4f);
 		//---------------
 		
@@ -165,7 +192,10 @@ int main()
 		loop_tmstp = TIM1->CNT;
 	}
 	
-
+	n_vol = VE_cal(&VE_lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
+	
+	// MAF = (M_air * ENGIN_CFG.DISPMT * n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / (R * engine.IAT) * (engine.RPM / 120.0f);
+	MAF = (n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / engine.IAT * engine.RPM * precomp_MAF_equation_constant;
 }
 
 void DMA2_Stream4_IRQHandler()
@@ -173,6 +203,9 @@ void DMA2_Stream4_IRQHandler()
 	if(DMA2->HISR & DMA_HISR_TCIF4)
 	{
 		//miracle happens here
+		engine.RPM = TIM1_FREQ / (crank_tmstp - prev_crank_tmstp);
+		
+		prev_crank_tmstp = crank_tmstp;
 	}
 	dma2_s4_cis();
 }
