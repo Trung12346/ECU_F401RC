@@ -23,4 +23,12 @@ STATIC_INLINE void tim10_mode_pwm(void)
 {
 	TIM10->ARR = (uint32_t)0x28U; //500Hz
 }
+STATIC_INLINE void tim2_cc3_cis(void)
+{
+	TIM2->SR = ~TIM_SR_CC3IF;
+}
+STATIC_INLINE void tim2_cc4_cis(void)
+{
+	TIM2->SR = ~TIM_SR_CC4IF;
+}
 #endif

@@ -87,8 +87,11 @@ int main()
 	
 	NVIC_EnableIRQ(DMA2_Stream0_IRQn);
 	NVIC_EnableIRQ(DMA2_Stream4_IRQn);
+	NVIC_EnableIRQ(TIM2_IRQn);
 	NVIC_SetPriority(DMA2_Stream0_IRQn, 14);
 	NVIC_SetPriority(DMA2_Stream4_IRQn, 0);
+	NVIC_SetPriority(TIM2_IRQn, 0);
+	
 	
 	//init software
 	for(uint8_t i = 0; i < 16; i++)
@@ -243,3 +246,18 @@ void DMA2_Stream0_IRQHandler()
 	}
 	dma2_s0_cis();
 }
+
+/*
+void TIM2_IRQHandler()
+{
+	if (TIM2->SR & TIM_SR_CC3IF)
+	{
+		
+		
+		tim2_cc3_cis();
+	} else if (TIM2->SR & TIM_SR_CC4IF)
+	{
+		tim2_cc4_cis();
+	}
+}
+*/
