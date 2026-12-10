@@ -44,10 +44,9 @@
 #define _MAP_RLKUP {21.37f, 31.03f, 36.54f, 41.37f, 61.36f, 81.36f, 101.35f, 121.35f, 141.34f, 161.34f, 181.34f, 201.33f, 251.66f, 301.30f}
 
 #define _AFR_CONV 1.0f  //conversion rate to adapt to different fuel blend without mapping all values of AFR_MAP
-#define _IJT_FR 200.0f  //fuel injector flow rate at 100% duty cycle @ 3 bar (cc/min)
+#define _IJT_FR 200.0f  //fuel injector flow rate at 100% duty cycle @ 3 bar (g/s)
 #define _IJT_CONV 1.0f  //conversion rate to adapt to different fuel blend viscousity
 #define _IJT_IGT_DISABLED_CONV 0.1f  //conversion rate at IGNITION_DISABLED mode
-#define _IJT_DURAT 0.002f //duration of each injection in seconds, the amount of fuel is modulated with TIM3's PWM output
 #define _MAP_MIN_VOLTG 0.5f
 #define _MAP_MAX_VOLTG 4.5f
 #define _MAP_MIN_PRES 20.0f

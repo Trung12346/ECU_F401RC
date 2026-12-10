@@ -13,6 +13,7 @@
 #include "interpolation.h"
 #include "fuel_pump.h"
 #include "3d_table_lookup.h"
+#include "fuel_injector.h"
 
 volatile uint16_t adc_scan[7];
 volatile uint32_t crank_tmstp;
@@ -57,11 +58,15 @@ bool fp_is_suspended = false;
 
 uint16_t debug;
 
-LkUpHis_t VE_lkuphis = (LkUpHis_t){.ltst_cid = 0, .ltst_rid = 0};
+LkUpHis_t lkuphis = (LkUpHis_t){.ltst_cid = 0, .ltst_rid = 0};
+
 
 //math vars
 float MAF = 0.0f;
 float n_vol = 0.0f;
+float fw = 0.0f; //fuel weight in gram
+float fwpi = 0.0f;
+float fwpips = 0.0f;
 
 float RPM_rbfr[256] = {0};
 uint8_t rpm_id = 0;
@@ -163,12 +168,14 @@ int main()
 				if(ft_rdy && frp_rdy)
 				{
 					ss = SYSTEM_STB;
+					fuel_injector_disable();
 				}
 				break;
 			case SYSTEM_STB:
 				if(engine.RPM >= rpm_threshold)
 				{
 					ss = SYSTEM_NORM_OPERATION;
+					fuel_injector_enable();
 				}
 				break;
 			case SYSTEM_NORM_OPERATION:
@@ -202,10 +209,17 @@ int main()
 		loop_tmstp = TIM1->CNT;
 	}
 	
-	n_vol = VE_cal(&VE_lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
+	//fuel injection
+	n_vol = VE_cal(&lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
 	
 	// MAF = (M_air * ENGIN_CFG.DISPMT * n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / (R * engine.IAT) * (engine.RPM / 120.0f);
 	MAF = (n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / engine.IAT * engine.RPM * precomp_MAF_equation_constant;
+	
+	fw = MAF / AFR_cal(&lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
+	fwpi = fw / ENGIN_CFG.CYL_CNT;
+	fwpips = fwpi / (1.0f / (engine.RPM / 30.0f));
+	
+	fuel_injector_set_pwm(fwpips / ENGIN_CFG.IJT_FR);
 }
 
 void DMA2_Stream4_IRQHandler()
@@ -221,6 +235,8 @@ void DMA2_Stream4_IRQHandler()
 		
 		engine.RPM = predicted_RPM * predicted_RPM_weight_factor + RPM_rbfr[rpm_id] * (1 - predicted_RPM_weight_factor);
 		RPM_rbfr[rpm_id] = engine.RPM;
+		
+		//ignition
 		
 		rpm_id++;
 		rpmps_id++;
