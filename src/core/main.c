@@ -17,6 +17,7 @@
 volatile uint16_t adc_scan[7];
 volatile uint32_t crank_tmstp;
 uint32_t prev_crank_tmstp = 0;
+uint32_t crank_dt = 0;
 const uint8_t ft_arr_size = 128;
 const uint8_t st_arr_size = 16;
 const uint8_t rpm_threshold = 100;
@@ -61,6 +62,12 @@ LkUpHis_t VE_lkuphis = (LkUpHis_t){.ltst_cid = 0, .ltst_rid = 0};
 //math vars
 float MAF = 0.0f;
 float n_vol = 0.0f;
+
+float RPM_rbfr[256] = {0};
+uint8_t rpm_id = 0;
+float RPMps_rbfr[256] = {0};
+uint8_t rpmps_id = 0;
+float predicted_RPM = 0;
 
 int main()
 {
@@ -203,8 +210,17 @@ void DMA2_Stream4_IRQHandler()
 	if(DMA2->HISR & DMA_HISR_TCIF4)
 	{
 		//miracle happens here
-		engine.RPM = TIM1_FREQ / (crank_tmstp - prev_crank_tmstp);
+		crank_dt = crank_tmstp - prev_crank_tmstp;
+		RPM_rbfr[rpm_id] = 60.0f * TIM1_FREQ / crank_dt;
+		RPMps_rbfr[rpmps_id] = (RPM_rbfr[rpm_id] - RPM_rbfr[rpm_id - 1]) / (float)crank_dt;
 		
+		predicted_RPM = RPM_rbfr[rpm_id - 1] + RPMps_rbfr[rpmps_id - 1] * (float)crank_dt;
+		
+		engine.RPM = predicted_RPM * predicted_RPM_weight_factor + RPM_rbfr[rpm_id] * (1 - predicted_RPM_weight_factor);
+		RPM_rbfr[rpm_id] = engine.RPM;
+		
+		rpm_id++;
+		rpmps_id++;
 		prev_crank_tmstp = crank_tmstp;
 	}
 	dma2_s4_cis();
