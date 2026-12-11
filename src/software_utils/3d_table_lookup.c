@@ -91,7 +91,7 @@ float threed_tbl_look_up(float **tbl, float *rlkup, float *clkup, uint8_t max_ri
 		}
 	} else if (*(rlkup + *ltst_rid) > y)
 	{
-		for (uint8_t i = *ltst_rid; i >= 0; i--)
+		for (int8_t i = *ltst_rid; i >= 0; i--)
 		{
 			if (*(rlkup + i) <= y)
 			{
@@ -136,10 +136,10 @@ float threed_tbl_look_up(float **tbl, float *rlkup, float *clkup, uint8_t max_ri
 
 float VE_cal(LkUpHis_t *his, LkUpRef_t ref)
 {
-	return threed_tbl_look_up((float **)ENGIN_CFG.VE_MAP, (float *)ENGIN_CFG.MAP_RLKUP, (float *)ENGIN_CFG.MAP_CLKUP, 14U, 18U, &his->ltst_rid, &his->ltst_cid, ref.x, ref.y);
+	return threed_tbl_look_up((float **)ENGIN_CFG.VE_MAP, (float *)ENGIN_CFG.MAP_RLKUP, (float *)ENGIN_CFG.MAP_CLKUP, 13U, 17U, &his->ltst_rid, &his->ltst_cid, ref.x, ref.y);
 }
 
 float AFR_cal(LkUpHis_t *his, LkUpRef_t ref)
 {
-	return ENGIN_CFG.AFR_CONV * threed_tbl_look_up((float **)ENGIN_CFG.AFR_MAP, (float *)ENGIN_CFG.MAP_RLKUP, (float *)ENGIN_CFG.MAP_CLKUP, 14U, 18U, &his->ltst_rid, &his->ltst_cid, ref.x, ref.y);
+	return ENGIN_CFG.AFR_CONV * threed_tbl_look_up((float **)ENGIN_CFG.AFR_MAP, (float *)ENGIN_CFG.MAP_RLKUP, (float *)ENGIN_CFG.MAP_CLKUP, 13U, 17U, &his->ltst_rid, &his->ltst_cid, ref.x, ref.y);
 }

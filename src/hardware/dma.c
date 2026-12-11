@@ -43,7 +43,8 @@ void dma2_init(uintptr_t adc_mbuf, uintptr_t tim_mbuf)
 	DMA2_Stream4->CR &= ~(uint32_t)
 	(
 		DMA_SxCR_CHSEL | 
-		DMA_SxCR_DIR     //peripheral to memory
+		DMA_SxCR_DIR   |
+		DMA_SxCR_CIRC    //peripheral to memory
 	);
 	
 	DMA2_Stream0->CR |= (uint32_t)
@@ -62,7 +63,8 @@ void dma2_init(uintptr_t adc_mbuf, uintptr_t tim_mbuf)
 		DMA_SxCR_PL      | //very high priority
 		DMA_SxCR_CHSEL_1 |
 		DMA_SxCR_CHSEL_2 | //channel6 tim1_ch4
-		DMA_SxCR_TCIE
+		DMA_SxCR_TCIE    |
+		DMA_SxCR_CIRC
 	);
 	
 	DMA2_Stream0->NDTR = (uint32_t)0x7U;

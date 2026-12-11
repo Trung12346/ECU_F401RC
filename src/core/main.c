@@ -210,19 +210,19 @@ int main()
 		}
 		
 		loop_tmstp = TIM1->CNT;
+		
+		//fuel injection
+		n_vol = VE_cal(&lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP}) / 100.0f;
+		
+		// MAF = (M_air * ENGIN_CFG.DISPMT * n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / (R * engine.IAT) * (engine.RPM / 120.0f);
+		MAF = (n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / engine.IAT * engine.RPM * precomp_MAF_equation_constant;
+		
+		fw = MAF / AFR_cal(&lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
+		fwpi = fw / ENGIN_CFG.CYL_CNT;
+		fwpips = fwpi / (1.0f / (engine.RPM / 30.0f));
+		
+		fuel_injector_set_pwm(fwpips / ENGIN_CFG.IJT_FR);
 	}
-	
-	//fuel injection
-	n_vol = VE_cal(&lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
-	
-	// MAF = (M_air * ENGIN_CFG.DISPMT * n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / (R * engine.IAT) * (engine.RPM / 120.0f);
-	MAF = (n_vol * (engine.MAP - p_atm / ENGIN_CFG.CR)) / engine.IAT * engine.RPM * precomp_MAF_equation_constant;
-	
-	fw = MAF / AFR_cal(&lkuphis, (LkUpRef_t){.x = engine.RPM, .y = engine.MAP});
-	fwpi = fw / ENGIN_CFG.CYL_CNT;
-	fwpips = fwpi / (1.0f / (engine.RPM / 30.0f));
-	
-	fuel_injector_set_pwm(fwpips / ENGIN_CFG.IJT_FR);
 }
 
 void DMA2_Stream4_IRQHandler()
@@ -231,12 +231,12 @@ void DMA2_Stream4_IRQHandler()
 	{
 		//miracle happens here
 		crank_dt = crank_tmstp - prev_crank_tmstp;
-		RPM_rbfr[rpm_id] = 60.0f * TIM1_FREQ / crank_dt;
-		RPMps_rbfr[rpmps_id] = (RPM_rbfr[rpm_id] - RPM_rbfr[rpm_id - 1]) / (float)crank_dt;
+		RPM_rbfr[rpm_id] = 60.0f * TIM2_FREQ / crank_dt;
+		RPMps_rbfr[rpmps_id] = (RPM_rbfr[rpm_id] - RPM_rbfr[(uint8_t)(rpm_id - 1U)]) / (float)crank_dt;
 		
-		predicted_RPM = RPM_rbfr[rpm_id - 1] + RPMps_rbfr[rpmps_id - 1] * (float)crank_dt;
+		predicted_RPM = RPM_rbfr[(uint8_t)(rpm_id - 1)] + RPMps_rbfr[(uint8_t)(rpmps_id - 1U)] * (float)crank_dt;
 		
-		engine.RPM = predicted_RPM * predicted_RPM_weight_factor + RPM_rbfr[rpm_id] * (1 - predicted_RPM_weight_factor);
+		engine.RPM = predicted_RPM * predicted_RPM_weight_factor + RPM_rbfr[rpm_id] * (1.0f - predicted_RPM_weight_factor);
 		RPM_rbfr[rpm_id] = engine.RPM;
 		
 		//ignition
