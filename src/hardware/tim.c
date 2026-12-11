@@ -3,7 +3,7 @@
 
 //TIM1 captures crank fall edge and request DMA to move TIM2->CNT to memory | 21MHz
 //TIM2 is the engine logic thread | 42MHz
-//TIM3 generates PWM and turned on/off by TIM2 interrupt request | 1kHz
+//TIM3 generates PWM and turned on/off by TIM2 interrupt request | 20kHz
 //TIM4 generates PWM controlling motor | 500kHz
 //TIM5 requests ADC sequence conversion periodically | 500kHz
 //TIM10 generates PFM/PWM controlling solenoid/propeller pump | 20kHz
@@ -127,16 +127,16 @@ void tim_init(void)
 	TIM5->CNT = (uint32_t)0x0U;
 	TIM10->CNT = (uint32_t)0x0U;
 	
-	TIM2->PSC = (uint32_t)(APB1_FREQ / TIM2_FREQ) - 0x1U;
+	TIM2->PSC = (uint32_t)(APB1_FREQ / TIM2_FREQ * 2) - 0x1U;
 	TIM1->PSC = (uint32_t)(APB2_FREQ / TIM1_FREQ) - 0x1U;
-	TIM3->PSC = (uint32_t)(APB1_FREQ / TIM3_FREQ) - 0x1U;
-	TIM4->PSC = (uint32_t)(APB1_FREQ / TIM4_FREQ) - 0x1U;
-	TIM5->PSC = (uint32_t)(APB1_FREQ / TIM5_FREQ) - 0x1U;
+	TIM3->PSC = (uint32_t)(APB1_FREQ / TIM3_FREQ * 2) - 0x1U;
+	TIM4->PSC = (uint32_t)(APB1_FREQ / TIM4_FREQ * 2) - 0x1U;
+	TIM5->PSC = (uint32_t)(APB1_FREQ / TIM5_FREQ * 2) - 0x1U;
 	TIM10->PSC = (uint32_t)(APB2_FREQ / TIM10_FREQ) - 0x1U;
 	
 	TIM2->ARR = (uint32_t)0xFFFFFFFFUL;
 	TIM1->ARR = (uint32_t)0xFFFFUL;
-	TIM3->ARR = (uint32_t)0x4UL;
+	TIM3->ARR = (uint32_t)(TIM3_FREQ / FI_PWM_FREQ) - 1U;
 	TIM4->ARR = (uint32_t)0x1F3UL;
 	TIM5->ARR = (uint32_t)0x4E1UL;
 	if (pfm_mode)
@@ -144,7 +144,7 @@ void tim_init(void)
 		TIM10->CCR1 = (uint32_t)(TIM10_T_ON * TIM10_FREQ);
 	} else
 	{
-		TIM10->ARR = (uint32_t)(TIM10_FREQ / FP_PWM_FREQ);
+		TIM10->ARR = (uint32_t)(TIM10_FREQ / FP_PWM_FREQ) - 1U;
 		TIM10->CCER &= ~(uint32_t)TIM_CCER_CC1E;
 	}
 	

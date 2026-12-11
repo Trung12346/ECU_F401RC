@@ -4,6 +4,9 @@ Component: Arm Compiler for Embedded 6.24 Tool: armlink [5f371500]
 
 Section Cross References
 
+    main.o(.text.main) refers to phys_const.o(.rodata.M_air) for M_air
+    main.o(.text.main) refers to engine_cfg.o(.rodata.ENGIN_CFG) for ENGIN_CFG
+    main.o(.text.main) refers to phys_const.o(.rodata.R) for R
     main.o(.text.main) refers to core.o(.text.core_clock_init) for core_clock_init
     main.o(.text.main) refers to pio.o(.text.pio_init) for pio_init
     main.o(.text.main) refers to main.o(.bss.adc_scan) for adc_scan
@@ -23,7 +26,6 @@ Section Cross References
     main.o(.text.main) refers to main.o(.bss.dt) for dt
     main.o(.text.main) refers to main.o(.bss.map_his) for map_his
     main.o(.text.main) refers to average_128.o(.text) for avg_128
-    main.o(.text.main) refers to engine_cfg.o(.rodata.ENGIN_CFG) for ENGIN_CFG
     main.o(.text.main) refers to linear_interpolation_1d.o(.text) for lerp_1d
     main.o(.text.main) refers to main.o(.bss.engine) for engine
     main.o(.text.main) refers to main.o(.bss.frp_his) for frp_his
@@ -31,13 +33,29 @@ Section Cross References
     main.o(.text.main) refers to pid.o(.text) for pid
     main.o(.text.main) refers to sys_cfg.o(.rodata.FRP_HARD_FLOOR_CLAMP) for FRP_HARD_FLOOR_CLAMP
     main.o(.text.main) refers to fuel_pump.o(.text.fuel_pmp_set_pwm) for fuel_pmp_set_pwm
+    main.o(.text.main) refers to main.o(.bss.et1_his) for et1_his
+    main.o(.text.main) refers to main.o(.bss.et2_his) for et2_his
+    main.o(.text.main) refers to main.o(.bss.ot_his) for ot_his
     main.o(.text.main) refers to main.o(.bss.ss) for ss
     main.o(.text.main) refers to main.o(.bss.ft_rdy) for ft_rdy
     main.o(.text.main) refers to main.o(.bss.frp_rdy) for frp_rdy
+    main.o(.text.main) refers to fuel_injector.o(.text.fuel_injector_disable) for fuel_injector_disable
+    main.o(.text.main) refers to fuel_injector.o(.text.fuel_injector_enable) for fuel_injector_enable
     main.o(.text.main) refers to main.o(.data.pds) for pds
     main.o(.ARM.exidx.text.main) refers to main.o(.text.main) for [Anonymous Symbol]
     main.o(.ARM.exidx.text.__NVIC_EnableIRQ) refers to main.o(.text.__NVIC_EnableIRQ) for [Anonymous Symbol]
     main.o(.ARM.exidx.text.__NVIC_SetPriority) refers to main.o(.text.__NVIC_SetPriority) for [Anonymous Symbol]
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.crank_tmstp) for crank_tmstp
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.prev_crank_tmstp) for prev_crank_tmstp
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.crank_dt) for crank_dt
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to sys_cfg.o(.rodata.TIM1_FREQ) for TIM1_FREQ
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.rpm_id) for rpm_id
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.RPM_rbfr) for RPM_rbfr
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.rpmps_id) for rpmps_id
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.RPMps_rbfr) for RPMps_rbfr
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.predicted_RPM) for predicted_RPM
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to sys_cfg.o(.rodata.predicted_RPM_weight_factor) for predicted_RPM_weight_factor
+    main.o(.text.DMA2_Stream4_IRQHandler) refers to main.o(.bss.engine) for engine
     main.o(.ARM.exidx.text.DMA2_Stream4_IRQHandler) refers to main.o(.text.DMA2_Stream4_IRQHandler) for [Anonymous Symbol]
     main.o(.text.DMA2_Stream0_IRQHandler) refers to main.o(.bss.adc_scan) for adc_scan
     main.o(.text.DMA2_Stream0_IRQHandler) refers to main.o(.bss.ft_id) for ft_id
@@ -72,6 +90,17 @@ Section Cross References
     fuel_pump.o(.text.fuel_pmp_set_pfm) refers to linear_interpolation_1d.o(.text) for lerp_1d
     fuel_pump.o(.ARM.exidx.text.fuel_pmp_set_pfm) refers to fuel_pump.o(.text.fuel_pmp_set_pfm) for [Anonymous Symbol]
     fuel_pump.o(.ARM.exidx.text.fuel_pmp_set_pwm) refers to fuel_pump.o(.text.fuel_pmp_set_pwm) for [Anonymous Symbol]
+    3d_table_lookup.o(.text.threed_tbl_look_up) refers to linear_interpolation_2d.o(.text) for lerp_2d
+    3d_table_lookup.o(.ARM.exidx.text.threed_tbl_look_up) refers to 3d_table_lookup.o(.text.threed_tbl_look_up) for [Anonymous Symbol]
+    3d_table_lookup.o(.text.VE_cal) refers to engine_cfg.o(.rodata.ENGIN_CFG) for ENGIN_CFG
+    3d_table_lookup.o(.text.VE_cal) refers to 3d_table_lookup.o(.text.threed_tbl_look_up) for threed_tbl_look_up
+    3d_table_lookup.o(.ARM.exidx.text.VE_cal) refers to 3d_table_lookup.o(.text.VE_cal) for [Anonymous Symbol]
+    3d_table_lookup.o(.text.AFR_cal) refers to engine_cfg.o(.rodata.ENGIN_CFG) for ENGIN_CFG
+    3d_table_lookup.o(.text.AFR_cal) refers to 3d_table_lookup.o(.text.threed_tbl_look_up) for threed_tbl_look_up
+    3d_table_lookup.o(.ARM.exidx.text.AFR_cal) refers to 3d_table_lookup.o(.text.AFR_cal) for [Anonymous Symbol]
+    fuel_injector.o(.ARM.exidx.text.fuel_injector_set_pwm) refers to fuel_injector.o(.text.fuel_injector_set_pwm) for [Anonymous Symbol]
+    fuel_injector.o(.ARM.exidx.text.fuel_injector_disable) refers to fuel_injector.o(.text.fuel_injector_disable) for [Anonymous Symbol]
+    fuel_injector.o(.ARM.exidx.text.fuel_injector_enable) refers to fuel_injector.o(.text.fuel_injector_enable) for [Anonymous Symbol]
     basicmathfunctions.o(.ARM.exidx.text.arm_abs_f32) refers to basicmathfunctions.o(.text.arm_abs_f32) for [Anonymous Symbol]
     basicmathfunctions.o(.ARM.exidx.text.arm_abs_f64) refers to basicmathfunctions.o(.text.arm_abs_f64) for [Anonymous Symbol]
     basicmathfunctions.o(.ARM.exidx.text.arm_abs_q15) refers to basicmathfunctions.o(.text.arm_abs_q15) for [Anonymous Symbol]
@@ -2438,6 +2467,12 @@ Removing Unused input sections from the image.
     Removing main.o(.rodata.st_arr_size), (1 bytes).
     Removing main.o(.rodata.rpm_threshold), (1 bytes).
     Removing main.o(.bss.fp_is_suspended), (1 bytes).
+    Removing main.o(.bss.lkuphis), (2 bytes).
+    Removing main.o(.bss.MAF), (4 bytes).
+    Removing main.o(.bss.n_vol), (4 bytes).
+    Removing main.o(.bss.fw), (4 bytes).
+    Removing main.o(.bss.fwpi), (4 bytes).
+    Removing main.o(.bss.fwpips), (4 bytes).
     Removing main.o(.bss.pid_fp), (36 bytes).
     Removing main.o(.bss.fp_suspend_tmstp), (2 bytes).
     Removing main.o(.bss.debug), (2 bytes).
@@ -2455,14 +2490,27 @@ Removing Unused input sections from the image.
     Removing tim.o(.text), (0 bytes).
     Removing tim.o(.ARM.exidx.text.tim_init), (8 bytes).
     Removing tim.o(.ARM.exidx.text.tim_en), (8 bytes).
-    Removing linear_interpolation_2d.o(.text), (0 bytes).
+    Removing linear_interpolation_2d.o(.text), (62 bytes).
     Removing polynominal_quintec.o(.text), (0 bytes).
     Removing fuel_pump.o(.text), (0 bytes).
     Removing fuel_pump.o(.text.fuel_pmp_set_pfm), (200 bytes).
     Removing fuel_pump.o(.ARM.exidx.text.fuel_pmp_set_pfm), (8 bytes).
     Removing fuel_pump.o(.ARM.exidx.text.fuel_pmp_set_pwm), (8 bytes).
+    Removing 3d_table_lookup.o(.text), (0 bytes).
+    Removing 3d_table_lookup.o(.text.threed_tbl_look_up), (1188 bytes).
+    Removing 3d_table_lookup.o(.ARM.exidx.text.threed_tbl_look_up), (8 bytes).
+    Removing 3d_table_lookup.o(.text.VE_cal), (62 bytes).
+    Removing 3d_table_lookup.o(.ARM.exidx.text.VE_cal), (8 bytes).
+    Removing 3d_table_lookup.o(.text.AFR_cal), (90 bytes).
+    Removing 3d_table_lookup.o(.ARM.exidx.text.AFR_cal), (8 bytes).
+    Removing fuel_injector.o(.text), (0 bytes).
+    Removing fuel_injector.o(.text.fuel_injector_set_pwm), (154 bytes).
+    Removing fuel_injector.o(.ARM.exidx.text.fuel_injector_set_pwm), (8 bytes).
+    Removing fuel_injector.o(.ARM.exidx.text.fuel_injector_disable), (8 bytes).
+    Removing fuel_injector.o(.ARM.exidx.text.fuel_injector_enable), (8 bytes).
     Removing engine_cfg.o(.text), (0 bytes).
     Removing phys_const.o(.text), (0 bytes).
+    Removing phys_const.o(.rodata.p_atm), (4 bytes).
     Removing sys_cfg.o(.text), (0 bytes).
     Removing basicmathfunctions.o(.text), (0 bytes).
     Removing basicmathfunctions.o(.text.arm_abs_f32), (56 bytes).
@@ -4347,7 +4395,7 @@ Removing Unused input sections from the image.
     Removing system_stm32f4xx.o(.rodata.AHBPrescTable), (16 bytes).
     Removing system_stm32f4xx.o(.rodata.APBPrescTable), (8 bytes).
 
-1918 unused section(s) (total 1226858 bytes) removed from the image.
+1937 unused section(s) (total 1228488 bytes) removed from the image.
 
 ==============================================================================
 
@@ -4468,6 +4516,7 @@ Image Symbol Table
     ../mathlib/sqrt.c                        0x00000000   Number         0  sqrt.o ABSOLUTE
     ../mathlib/sqrtf.c                       0x00000000   Number         0  sqrtf.o ABSOLUTE
     ../mathlib/tanhf.c                       0x00000000   Number         0  tanhf.o ABSOLUTE
+    3d_table_lookup.c                        0x00000000   Number         0  3d_table_lookup.o ABSOLUTE
     BasicMathFunctions.c                     0x00000000   Number         0  basicmathfunctions.o ABSOLUTE
     BasicMathFunctionsF16.c                  0x00000000   Number         0  basicmathfunctionsf16.o ABSOLUTE
     BayesFunctions.c                         0x00000000   Number         0  bayesfunctions.o ABSOLUTE
@@ -4503,6 +4552,7 @@ Image Symbol Table
     dc.s                                     0x00000000   Number         0  dc.o ABSOLUTE
     dma.c                                    0x00000000   Number         0  dma.o ABSOLUTE
     engine_cfg.c                             0x00000000   Number         0  engine_cfg.o ABSOLUTE
+    fuel_injector.c                          0x00000000   Number         0  fuel_injector.o ABSOLUTE
     fuel_pump.c                              0x00000000   Number         0  fuel_pump.o ABSOLUTE
     main.c                                   0x00000000   Number         0  main.o ABSOLUTE
     phys_const.c                             0x00000000   Number         0  phys_const.o ABSOLUTE
@@ -4580,28 +4630,31 @@ Image Symbol Table
     .text                                    0x0800057a   Section        0  indicate_semi.o(.text)
     [Anonymous Symbol]                       0x0800057c   Section        0  main.o(.text.DMA2_Stream0_IRQHandler)
     [Anonymous Symbol]                       0x08000680   Section        0  main.o(.text.DMA2_Stream4_IRQHandler)
-    [Anonymous Symbol]                       0x080006a4   Section        0  system_stm32f4xx.o(.text.SystemInit)
-    __NVIC_EnableIRQ                         0x080006b9   Thumb Code    48  main.o(.text.__NVIC_EnableIRQ)
-    [Anonymous Symbol]                       0x080006b8   Section        0  main.o(.text.__NVIC_EnableIRQ)
-    __NVIC_SetPriority                       0x080006e9   Thumb Code    66  main.o(.text.__NVIC_SetPriority)
-    [Anonymous Symbol]                       0x080006e8   Section        0  main.o(.text.__NVIC_SetPriority)
-    [Anonymous Symbol]                       0x0800072c   Section        0  adc.o(.text.adc_init)
-    [Anonymous Symbol]                       0x080007e0   Section        0  core.o(.text.core_clock_init)
-    [Anonymous Symbol]                       0x080008ec   Section        0  dma.o(.text.dma2_en)
-    [Anonymous Symbol]                       0x08000910   Section        0  dma.o(.text.dma2_init)
-    [Anonymous Symbol]                       0x08000a2c   Section        0  fuel_pump.o(.text.fuel_pmp_set_pwm)
-    [Anonymous Symbol]                       0x08000a94   Section        0  main.o(.text.main)
-    [Anonymous Symbol]                       0x08000e04   Section        0  pio.o(.text.pio_init)
-    [Anonymous Symbol]                       0x08000f60   Section        0  tim.o(.text.tim_en)
-    [Anonymous Symbol]                       0x08000fbc   Section        0  tim.o(.text.tim_init)
-    $v0                                      0x080013c0   Number         0  fpinit.o(x$fpl$fpinit)
-    x$fpl$fpinit                             0x080013c0   Section       26  fpinit.o(x$fpl$fpinit)
+    [Anonymous Symbol]                       0x080007cc   Section        0  system_stm32f4xx.o(.text.SystemInit)
+    __NVIC_EnableIRQ                         0x080007e1   Thumb Code    48  main.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x080007e0   Section        0  main.o(.text.__NVIC_EnableIRQ)
+    __NVIC_SetPriority                       0x08000811   Thumb Code    66  main.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08000810   Section        0  main.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x08000854   Section        0  adc.o(.text.adc_init)
+    [Anonymous Symbol]                       0x08000908   Section        0  core.o(.text.core_clock_init)
+    [Anonymous Symbol]                       0x08000a14   Section        0  dma.o(.text.dma2_en)
+    [Anonymous Symbol]                       0x08000a38   Section        0  dma.o(.text.dma2_init)
+    [Anonymous Symbol]                       0x08000b54   Section        0  fuel_injector.o(.text.fuel_injector_disable)
+    [Anonymous Symbol]                       0x08000b70   Section        0  fuel_injector.o(.text.fuel_injector_enable)
+    [Anonymous Symbol]                       0x08000b8c   Section        0  fuel_pump.o(.text.fuel_pmp_set_pwm)
+    [Anonymous Symbol]                       0x08000bf4   Section        0  main.o(.text.main)
+    __arm_cp.0_5                             0x08000fc0   Number         4  main.o(.text.main)
+    [Anonymous Symbol]                       0x08001014   Section        0  pio.o(.text.pio_init)
+    [Anonymous Symbol]                       0x08001170   Section        0  tim.o(.text.tim_en)
+    [Anonymous Symbol]                       0x080011cc   Section        0  tim.o(.text.tim_init)
+    $v0                                      0x080015d0   Number         0  fpinit.o(x$fpl$fpinit)
+    x$fpl$fpinit                             0x080015d0   Section       26  fpinit.o(x$fpl$fpinit)
     .bss                                     0x20000028   Section       96  libspace.o(.bss)
-    Heap_Mem                                 0x20000450   Data         512  startup_stm32f401xc.o(HEAP)
-    HEAP                                     0x20000450   Section      512  startup_stm32f401xc.o(HEAP)
-    Stack_Mem                                0x20000650   Data        1024  startup_stm32f401xc.o(STACK)
-    STACK                                    0x20000650   Section     1024  startup_stm32f401xc.o(STACK)
-    __initial_sp                             0x20000a50   Data           0  startup_stm32f401xc.o(STACK)
+    Heap_Mem                                 0x20000c60   Data         512  startup_stm32f401xc.o(HEAP)
+    HEAP                                     0x20000c60   Section      512  startup_stm32f401xc.o(HEAP)
+    Stack_Mem                                0x20000e60   Data        1024  startup_stm32f401xc.o(STACK)
+    STACK                                    0x20000e60   Section     1024  startup_stm32f401xc.o(STACK)
+    __initial_sp                             0x20001260   Data           0  startup_stm32f401xc.o(STACK)
 
     Global Symbols
 
@@ -4772,56 +4825,68 @@ Image Symbol Table
     __use_no_semihosting_swi                 0x08000579   Thumb Code     2  use_no_semi.o(.text)
     __semihosting_library_function           0x0800057b   Thumb Code     0  indicate_semi.o(.text)
     DMA2_Stream0_IRQHandler                  0x0800057d   Thumb Code   260  main.o(.text.DMA2_Stream0_IRQHandler)
-    DMA2_Stream4_IRQHandler                  0x08000681   Thumb Code    34  main.o(.text.DMA2_Stream4_IRQHandler)
-    SystemInit                               0x080006a5   Thumb Code    18  system_stm32f4xx.o(.text.SystemInit)
-    adc_init                                 0x0800072d   Thumb Code   178  adc.o(.text.adc_init)
-    core_clock_init                          0x080007e1   Thumb Code   268  core.o(.text.core_clock_init)
-    dma2_en                                  0x080008ed   Thumb Code    34  dma.o(.text.dma2_en)
-    dma2_init                                0x08000911   Thumb Code   282  dma.o(.text.dma2_init)
-    fuel_pmp_set_pwm                         0x08000a2d   Thumb Code   102  fuel_pump.o(.text.fuel_pmp_set_pwm)
-    main                                     0x08000a95   Thumb Code   868  main.o(.text.main)
-    pio_init                                 0x08000e05   Thumb Code   346  pio.o(.text.pio_init)
-    tim_en                                   0x08000f61   Thumb Code    92  tim.o(.text.tim_en)
-    tim_init                                 0x08000fbd   Thumb Code  1020  tim.o(.text.tim_init)
-    _fp_init                                 0x080013c1   Thumb Code    26  fpinit.o(x$fpl$fpinit)
-    __fplib_config_fpu_vfp                   0x080013d9   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    __fplib_config_pureend_doubles           0x080013d9   Thumb Code     0  fpinit.o(x$fpl$fpinit)
-    ENGIN_CFG                                0x080013dc   Data        2240  engine_cfg.o(.rodata.ENGIN_CFG)
-    FP_PWM_FREQ                              0x08001c9c   Data           4  sys_cfg.o(.rodata.FP_PWM_FREQ)
-    FRP_HARD_FLOOR_CLAMP                     0x08001ca0   Data           4  sys_cfg.o(.rodata.FRP_HARD_FLOOR_CLAMP)
-    HRDW_DEBOUNCE                            0x08001ca4   Data           4  sys_cfg.o(.rodata.HRDW_DEBOUNCE)
-    TIM10_FREQ                               0x08001ca8   Data           4  sys_cfg.o(.rodata.TIM10_FREQ)
-    TIM10_T_ON                               0x08001cac   Data           4  sys_cfg.o(.rodata.TIM10_T_ON)
-    TIM1_FREQ                                0x08001cb0   Data           4  sys_cfg.o(.rodata.TIM1_FREQ)
-    TIM2_FREQ                                0x08001cb4   Data           4  sys_cfg.o(.rodata.TIM2_FREQ)
-    TIM3_FREQ                                0x08001cb8   Data           4  sys_cfg.o(.rodata.TIM3_FREQ)
-    TIM4_FREQ                                0x08001cbc   Data           4  sys_cfg.o(.rodata.TIM4_FREQ)
-    TIM5_FREQ                                0x08001cc0   Data           4  sys_cfg.o(.rodata.TIM5_FREQ)
-    pfm_mode                                 0x08001cc4   Data           1  sys_cfg.o(.rodata.pfm_mode)
-    Region$$Table$$Base                      0x08001cc8   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08001ce8   Number         0  anon$$obj.o(Region$$Table)
+    DMA2_Stream4_IRQHandler                  0x08000681   Thumb Code   328  main.o(.text.DMA2_Stream4_IRQHandler)
+    SystemInit                               0x080007cd   Thumb Code    18  system_stm32f4xx.o(.text.SystemInit)
+    adc_init                                 0x08000855   Thumb Code   178  adc.o(.text.adc_init)
+    core_clock_init                          0x08000909   Thumb Code   268  core.o(.text.core_clock_init)
+    dma2_en                                  0x08000a15   Thumb Code    34  dma.o(.text.dma2_en)
+    dma2_init                                0x08000a39   Thumb Code   282  dma.o(.text.dma2_init)
+    fuel_injector_disable                    0x08000b55   Thumb Code    26  fuel_injector.o(.text.fuel_injector_disable)
+    fuel_injector_enable                     0x08000b71   Thumb Code    26  fuel_injector.o(.text.fuel_injector_enable)
+    fuel_pmp_set_pwm                         0x08000b8d   Thumb Code   102  fuel_pump.o(.text.fuel_pmp_set_pwm)
+    main                                     0x08000bf5   Thumb Code  1044  main.o(.text.main)
+    pio_init                                 0x08001015   Thumb Code   346  pio.o(.text.pio_init)
+    tim_en                                   0x08001171   Thumb Code    92  tim.o(.text.tim_en)
+    tim_init                                 0x080011cd   Thumb Code  1020  tim.o(.text.tim_init)
+    _fp_init                                 0x080015d1   Thumb Code    26  fpinit.o(x$fpl$fpinit)
+    __fplib_config_fpu_vfp                   0x080015e9   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    __fplib_config_pureend_doubles           0x080015e9   Thumb Code     0  fpinit.o(x$fpl$fpinit)
+    ENGIN_CFG                                0x080015ec   Data        2244  engine_cfg.o(.rodata.ENGIN_CFG)
+    FP_PWM_FREQ                              0x08001eb0   Data           4  sys_cfg.o(.rodata.FP_PWM_FREQ)
+    FRP_HARD_FLOOR_CLAMP                     0x08001eb4   Data           4  sys_cfg.o(.rodata.FRP_HARD_FLOOR_CLAMP)
+    HRDW_DEBOUNCE                            0x08001eb8   Data           4  sys_cfg.o(.rodata.HRDW_DEBOUNCE)
+    M_air                                    0x08001ebc   Data           4  phys_const.o(.rodata.M_air)
+    R                                        0x08001ec0   Data           4  phys_const.o(.rodata.R)
+    TIM10_FREQ                               0x08001ec4   Data           4  sys_cfg.o(.rodata.TIM10_FREQ)
+    TIM10_T_ON                               0x08001ec8   Data           4  sys_cfg.o(.rodata.TIM10_T_ON)
+    TIM1_FREQ                                0x08001ecc   Data           4  sys_cfg.o(.rodata.TIM1_FREQ)
+    TIM2_FREQ                                0x08001ed0   Data           4  sys_cfg.o(.rodata.TIM2_FREQ)
+    TIM3_FREQ                                0x08001ed4   Data           4  sys_cfg.o(.rodata.TIM3_FREQ)
+    TIM4_FREQ                                0x08001ed8   Data           4  sys_cfg.o(.rodata.TIM4_FREQ)
+    TIM5_FREQ                                0x08001edc   Data           4  sys_cfg.o(.rodata.TIM5_FREQ)
+    pfm_mode                                 0x08001ee0   Data           1  sys_cfg.o(.rodata.pfm_mode)
+    predicted_RPM_weight_factor              0x08001ee4   Data           4  sys_cfg.o(.rodata.predicted_RPM_weight_factor)
+    Region$$Table$$Base                      0x08001ee8   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08001f08   Number         0  anon$$obj.o(Region$$Table)
     fp_pid                                   0x20000000   Data          36  main.o(.data.fp_pid)
     pds                                      0x20000024   Data           1  main.o(.data.pds)
     __libspace_start                         0x20000028   Data          96  libspace.o(.bss)
+    RPM_rbfr                                 0x20000088   Data        1024  main.o(.bss.RPM_rbfr)
     __temporary_stack_top$libspace           0x20000088   Data           0  libspace.o(.bss)
-    adc_scan                                 0x20000088   Data          14  main.o(.bss.adc_scan)
-    crank_tmstp                              0x20000098   Data           4  main.o(.bss.crank_tmstp)
-    dt                                       0x2000009c   Data           4  main.o(.bss.dt)
-    engine                                   0x200000a0   Data          32  main.o(.bss.engine)
-    et1_his                                  0x200000c0   Data          32  main.o(.bss.et1_his)
-    et2_his                                  0x200000e0   Data          32  main.o(.bss.et2_his)
-    frp_his                                  0x20000100   Data         256  main.o(.bss.frp_his)
-    frp_rdy                                  0x20000200   Data           1  main.o(.bss.frp_rdy)
-    ft_id                                    0x20000201   Data           1  main.o(.bss.ft_id)
-    ft_rdy                                   0x20000202   Data           1  main.o(.bss.ft_rdy)
-    iat_his                                  0x20000204   Data         256  main.o(.bss.iat_his)
-    loop_tmstp                               0x20000304   Data           2  main.o(.bss.loop_tmstp)
-    map_his                                  0x20000308   Data         256  main.o(.bss.map_his)
-    ot_his                                   0x20000408   Data          32  main.o(.bss.ot_his)
-    ss                                       0x20000428   Data           1  main.o(.bss.ss)
-    st_id                                    0x20000429   Data           1  main.o(.bss.st_id)
-    tps_default                              0x2000042a   Data           2  main.o(.bss.tps_default)
-    tps_his                                  0x2000042c   Data          32  main.o(.bss.tps_his)
+    RPMps_rbfr                               0x20000488   Data        1024  main.o(.bss.RPMps_rbfr)
+    adc_scan                                 0x20000888   Data          14  main.o(.bss.adc_scan)
+    crank_dt                                 0x20000898   Data           4  main.o(.bss.crank_dt)
+    crank_tmstp                              0x2000089c   Data           4  main.o(.bss.crank_tmstp)
+    dt                                       0x200008a0   Data           4  main.o(.bss.dt)
+    engine                                   0x200008a4   Data          32  main.o(.bss.engine)
+    et1_his                                  0x200008c4   Data          32  main.o(.bss.et1_his)
+    et2_his                                  0x200008e4   Data          32  main.o(.bss.et2_his)
+    frp_his                                  0x20000904   Data         256  main.o(.bss.frp_his)
+    frp_rdy                                  0x20000a04   Data           1  main.o(.bss.frp_rdy)
+    ft_id                                    0x20000a05   Data           1  main.o(.bss.ft_id)
+    ft_rdy                                   0x20000a06   Data           1  main.o(.bss.ft_rdy)
+    iat_his                                  0x20000a08   Data         256  main.o(.bss.iat_his)
+    loop_tmstp                               0x20000b08   Data           2  main.o(.bss.loop_tmstp)
+    map_his                                  0x20000b0c   Data         256  main.o(.bss.map_his)
+    ot_his                                   0x20000c0c   Data          32  main.o(.bss.ot_his)
+    predicted_RPM                            0x20000c2c   Data           4  main.o(.bss.predicted_RPM)
+    prev_crank_tmstp                         0x20000c30   Data           4  main.o(.bss.prev_crank_tmstp)
+    rpm_id                                   0x20000c34   Data           1  main.o(.bss.rpm_id)
+    rpmps_id                                 0x20000c35   Data           1  main.o(.bss.rpmps_id)
+    ss                                       0x20000c36   Data           1  main.o(.bss.ss)
+    st_id                                    0x20000c37   Data           1  main.o(.bss.st_id)
+    tps_default                              0x20000c38   Data           2  main.o(.bss.tps_default)
+    tps_his                                  0x20000c3c   Data          32  main.o(.bss.tps_his)
 
 
 
@@ -4831,157 +4896,171 @@ Memory Map of the image
 
   Image Entry point : 0x080004c1
 
-  Load Region LR_1 (Base: 0x08000000, Size: 0x00001d10, Max: 0xffffffff, ABSOLUTE)
+  Load Region LR_1 (Base: 0x08000000, Size: 0x00001f30, Max: 0xffffffff, ABSOLUTE)
 
-    Execution Region ER_RO (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001ce8, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_RO (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00001f08, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x08000000   0x08000000   0x00000194   Data   RO         2196    RESET               startup_stm32f401xc.o
-    0x08000194   0x08000194   0x00000008   Code   RO         2233  * !!!main             c_w.l(__main.o)
-    0x0800019c   0x0800019c   0x0000005c   Code   RO         2604    !!!scatter          c_w.l(__scatter.o)
-    0x080001f8   0x080001f8   0x0000001a   Code   RO         2608    !!handler_copy      c_w.l(__scatter_copy.o)
+    0x08000000   0x08000000   0x00000194   Data   RO         2246    RESET               startup_stm32f401xc.o
+    0x08000194   0x08000194   0x00000008   Code   RO         2283  * !!!main             c_w.l(__main.o)
+    0x0800019c   0x0800019c   0x0000005c   Code   RO         2654    !!!scatter          c_w.l(__scatter.o)
+    0x080001f8   0x080001f8   0x0000001a   Code   RO         2658    !!handler_copy      c_w.l(__scatter_copy.o)
     0x08000212   0x08000212   0x00000002   PAD
-    0x08000214   0x08000214   0x00000002   Code   RO         2605    !!handler_null      c_w.l(__scatter.o)
+    0x08000214   0x08000214   0x00000002   Code   RO         2655    !!handler_null      c_w.l(__scatter.o)
     0x08000216   0x08000216   0x00000002   PAD
-    0x08000218   0x08000218   0x0000001c   Code   RO         2610    !!handler_zi        c_w.l(__scatter_zi.o)
-    0x08000234   0x08000234   0x00000002   Code   RO         2469    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
-    0x08000236   0x08000236   0x00000004   Code   RO         2478    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2481    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2483    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2486    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2488    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2490    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2493    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2495    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2497    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2499    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2501    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2503    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2505    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2507    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2509    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2511    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2513    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2517    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2519    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2521    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000000   Code   RO         2523    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
-    0x0800023a   0x0800023a   0x00000002   Code   RO         2524    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
-    0x0800023c   0x0800023c   0x00000002   Code   RO         2559    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
-    0x0800023e   0x0800023e   0x00000000   Code   RO         2587    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
-    0x0800023e   0x0800023e   0x00000000   Code   RO         2589    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
-    0x0800023e   0x0800023e   0x00000000   Code   RO         2592    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
-    0x0800023e   0x0800023e   0x00000000   Code   RO         2595    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
-    0x0800023e   0x0800023e   0x00000000   Code   RO         2597    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
-    0x0800023e   0x0800023e   0x00000000   Code   RO         2600    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
-    0x0800023e   0x0800023e   0x00000002   Code   RO         2601    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
-    0x08000240   0x08000240   0x00000000   Code   RO         2344    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
-    0x08000240   0x08000240   0x00000000   Code   RO         2424    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
-    0x08000240   0x08000240   0x00000006   Code   RO         2436    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
-    0x08000246   0x08000246   0x00000000   Code   RO         2426    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
-    0x08000246   0x08000246   0x00000004   Code   RO         2427    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
-    0x0800024a   0x0800024a   0x00000000   Code   RO         2429    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
-    0x0800024a   0x0800024a   0x00000008   Code   RO         2430    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
-    0x08000252   0x08000252   0x00000002   Code   RO         2470    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
-    0x08000254   0x08000254   0x00000000   Code   RO         2530    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
-    0x08000254   0x08000254   0x00000004   Code   RO         2531    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
-    0x08000258   0x08000258   0x00000006   Code   RO         2532    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
+    0x08000218   0x08000218   0x0000001c   Code   RO         2660    !!handler_zi        c_w.l(__scatter_zi.o)
+    0x08000234   0x08000234   0x00000002   Code   RO         2519    .ARM.Collect$$libinit$$00000000  c_w.l(libinit.o)
+    0x08000236   0x08000236   0x00000004   Code   RO         2528    .ARM.Collect$$libinit$$00000001  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2531    .ARM.Collect$$libinit$$00000004  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2533    .ARM.Collect$$libinit$$00000006  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2536    .ARM.Collect$$libinit$$0000000C  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2538    .ARM.Collect$$libinit$$0000000E  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2540    .ARM.Collect$$libinit$$00000010  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2543    .ARM.Collect$$libinit$$00000013  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2545    .ARM.Collect$$libinit$$00000015  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2547    .ARM.Collect$$libinit$$00000017  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2549    .ARM.Collect$$libinit$$00000019  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2551    .ARM.Collect$$libinit$$0000001B  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2553    .ARM.Collect$$libinit$$0000001D  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2555    .ARM.Collect$$libinit$$0000001F  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2557    .ARM.Collect$$libinit$$00000021  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2559    .ARM.Collect$$libinit$$00000023  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2561    .ARM.Collect$$libinit$$00000025  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2563    .ARM.Collect$$libinit$$00000027  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2567    .ARM.Collect$$libinit$$0000002E  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2569    .ARM.Collect$$libinit$$00000030  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2571    .ARM.Collect$$libinit$$00000032  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000000   Code   RO         2573    .ARM.Collect$$libinit$$00000034  c_w.l(libinit2.o)
+    0x0800023a   0x0800023a   0x00000002   Code   RO         2574    .ARM.Collect$$libinit$$00000035  c_w.l(libinit2.o)
+    0x0800023c   0x0800023c   0x00000002   Code   RO         2609    .ARM.Collect$$libshutdown$$00000000  c_w.l(libshutdown.o)
+    0x0800023e   0x0800023e   0x00000000   Code   RO         2637    .ARM.Collect$$libshutdown$$00000002  c_w.l(libshutdown2.o)
+    0x0800023e   0x0800023e   0x00000000   Code   RO         2639    .ARM.Collect$$libshutdown$$00000004  c_w.l(libshutdown2.o)
+    0x0800023e   0x0800023e   0x00000000   Code   RO         2642    .ARM.Collect$$libshutdown$$00000007  c_w.l(libshutdown2.o)
+    0x0800023e   0x0800023e   0x00000000   Code   RO         2645    .ARM.Collect$$libshutdown$$0000000A  c_w.l(libshutdown2.o)
+    0x0800023e   0x0800023e   0x00000000   Code   RO         2647    .ARM.Collect$$libshutdown$$0000000C  c_w.l(libshutdown2.o)
+    0x0800023e   0x0800023e   0x00000000   Code   RO         2650    .ARM.Collect$$libshutdown$$0000000F  c_w.l(libshutdown2.o)
+    0x0800023e   0x0800023e   0x00000002   Code   RO         2651    .ARM.Collect$$libshutdown$$00000010  c_w.l(libshutdown2.o)
+    0x08000240   0x08000240   0x00000000   Code   RO         2394    .ARM.Collect$$rtentry$$00000000  c_w.l(__rtentry.o)
+    0x08000240   0x08000240   0x00000000   Code   RO         2474    .ARM.Collect$$rtentry$$00000002  c_w.l(__rtentry2.o)
+    0x08000240   0x08000240   0x00000006   Code   RO         2486    .ARM.Collect$$rtentry$$00000004  c_w.l(__rtentry4.o)
+    0x08000246   0x08000246   0x00000000   Code   RO         2476    .ARM.Collect$$rtentry$$00000009  c_w.l(__rtentry2.o)
+    0x08000246   0x08000246   0x00000004   Code   RO         2477    .ARM.Collect$$rtentry$$0000000A  c_w.l(__rtentry2.o)
+    0x0800024a   0x0800024a   0x00000000   Code   RO         2479    .ARM.Collect$$rtentry$$0000000C  c_w.l(__rtentry2.o)
+    0x0800024a   0x0800024a   0x00000008   Code   RO         2480    .ARM.Collect$$rtentry$$0000000D  c_w.l(__rtentry2.o)
+    0x08000252   0x08000252   0x00000002   Code   RO         2520    .ARM.Collect$$rtexit$$00000000  c_w.l(rtexit.o)
+    0x08000254   0x08000254   0x00000000   Code   RO         2580    .ARM.Collect$$rtexit$$00000002  c_w.l(rtexit2.o)
+    0x08000254   0x08000254   0x00000004   Code   RO         2581    .ARM.Collect$$rtexit$$00000003  c_w.l(rtexit2.o)
+    0x08000258   0x08000258   0x00000006   Code   RO         2582    .ARM.Collect$$rtexit$$00000004  c_w.l(rtexit2.o)
     0x0800025e   0x0800025e   0x00000002   PAD
-    0x08000260   0x08000260   0x0000003c   Code   RO           93    .text               average_16.o
-    0x0800029c   0x0800029c   0x00000162   Code   RO           98    .text               average_128.o
+    0x08000260   0x08000260   0x0000003c   Code   RO          106    .text               average_16.o
+    0x0800029c   0x0800029c   0x00000162   Code   RO          111    .text               average_128.o
     0x080003fe   0x080003fe   0x00000002   PAD
-    0x08000400   0x08000400   0x0000001a   Code   RO          103    .text               linear_interpolation_1d.o
+    0x08000400   0x08000400   0x0000001a   Code   RO          116    .text               linear_interpolation_1d.o
     0x0800041a   0x0800041a   0x00000002   PAD
-    0x0800041c   0x0800041c   0x000000a2   Code   RO          123    .text               pid.o
+    0x0800041c   0x0800041c   0x000000a2   Code   RO          139    .text               pid.o
     0x080004be   0x080004be   0x00000002   PAD
-    0x080004c0   0x080004c0   0x00000040   Code   RO         2197  * .text               startup_stm32f401xc.o
-    0x08000500   0x08000500   0x00000006   Code   RO         2231    .text               c_w.l(heapauxi.o)
+    0x080004c0   0x080004c0   0x00000040   Code   RO         2247  * .text               startup_stm32f401xc.o
+    0x08000500   0x08000500   0x00000006   Code   RO         2281    .text               c_w.l(heapauxi.o)
     0x08000506   0x08000506   0x00000002   PAD
-    0x08000508   0x08000508   0x00000008   Code   RO         2453    .text               c_w.l(libspace.o)
-    0x08000510   0x08000510   0x0000004a   Code   RO         2456    .text               c_w.l(sys_stackheap_outer.o)
-    0x0800055a   0x0800055a   0x00000012   Code   RO         2458    .text               c_w.l(exit.o)
-    0x0800056c   0x0800056c   0x0000000c   Code   RO         2525    .text               c_w.l(sys_exit.o)
-    0x08000578   0x08000578   0x00000002   Code   RO         2548    .text               c_w.l(use_no_semi.o)
-    0x0800057a   0x0800057a   0x00000000   Code   RO         2550    .text               c_w.l(indicate_semi.o)
+    0x08000508   0x08000508   0x00000008   Code   RO         2503    .text               c_w.l(libspace.o)
+    0x08000510   0x08000510   0x0000004a   Code   RO         2506    .text               c_w.l(sys_stackheap_outer.o)
+    0x0800055a   0x0800055a   0x00000012   Code   RO         2508    .text               c_w.l(exit.o)
+    0x0800056c   0x0800056c   0x0000000c   Code   RO         2575    .text               c_w.l(sys_exit.o)
+    0x08000578   0x08000578   0x00000002   Code   RO         2598    .text               c_w.l(use_no_semi.o)
+    0x0800057a   0x0800057a   0x00000000   Code   RO         2600    .text               c_w.l(indicate_semi.o)
     0x0800057a   0x0800057a   0x00000002   PAD
     0x0800057c   0x0800057c   0x00000104   Code   RO           10    .text.DMA2_Stream0_IRQHandler  main.o
-    0x08000680   0x08000680   0x00000022   Code   RO            8    .text.DMA2_Stream4_IRQHandler  main.o
-    0x080006a2   0x080006a2   0x00000002   PAD
-    0x080006a4   0x080006a4   0x00000012   Code   RO         2204    .text.SystemInit    system_stm32f4xx.o
-    0x080006b6   0x080006b6   0x00000002   PAD
-    0x080006b8   0x080006b8   0x00000030   Code   RO            4    .text.__NVIC_EnableIRQ  main.o
-    0x080006e8   0x080006e8   0x00000042   Code   RO            6    .text.__NVIC_SetPriority  main.o
-    0x0800072a   0x0800072a   0x00000002   PAD
-    0x0800072c   0x0800072c   0x000000b2   Code   RO           47    .text.adc_init      adc.o
+    0x08000680   0x08000680   0x0000014c   Code   RO            8    .text.DMA2_Stream4_IRQHandler  main.o
+    0x080007cc   0x080007cc   0x00000012   Code   RO         2254    .text.SystemInit    system_stm32f4xx.o
     0x080007de   0x080007de   0x00000002   PAD
-    0x080007e0   0x080007e0   0x0000010c   Code   RO           55    .text.core_clock_init  core.o
-    0x080008ec   0x080008ec   0x00000022   Code   RO           65    .text.dma2_en       dma.o
-    0x0800090e   0x0800090e   0x00000002   PAD
-    0x08000910   0x08000910   0x0000011a   Code   RO           63    .text.dma2_init     dma.o
-    0x08000a2a   0x08000a2a   0x00000002   PAD
-    0x08000a2c   0x08000a2c   0x00000066   Code   RO          115    .text.fuel_pmp_set_pwm  fuel_pump.o
-    0x08000a92   0x08000a92   0x00000002   PAD
-    0x08000a94   0x08000a94   0x00000370   Code   RO            2    .text.main          main.o
-    0x08000e04   0x08000e04   0x0000015a   Code   RO           74    .text.pio_init      pio.o
-    0x08000f5e   0x08000f5e   0x00000002   PAD
-    0x08000f60   0x08000f60   0x0000005c   Code   RO           85    .text.tim_en        tim.o
-    0x08000fbc   0x08000fbc   0x00000404   Code   RO           83    .text.tim_init      tim.o
-    0x080013c0   0x080013c0   0x0000001a   Code   RO         2542    x$fpl$fpinit        fz_wm.l(fpinit.o)
-    0x080013da   0x080013da   0x00000002   PAD
-    0x080013dc   0x080013dc   0x000008c0   Data   RO          129    .rodata.ENGIN_CFG   engine_cfg.o
-    0x08001c9c   0x08001c9c   0x00000004   Data   RO          145    .rodata.FP_PWM_FREQ  sys_cfg.o
-    0x08001ca0   0x08001ca0   0x00000004   Data   RO          146    .rodata.FRP_HARD_FLOOR_CLAMP  sys_cfg.o
-    0x08001ca4   0x08001ca4   0x00000004   Data   RO          136    .rodata.HRDW_DEBOUNCE  sys_cfg.o
-    0x08001ca8   0x08001ca8   0x00000004   Data   RO          142    .rodata.TIM10_FREQ  sys_cfg.o
-    0x08001cac   0x08001cac   0x00000004   Data   RO          144    .rodata.TIM10_T_ON  sys_cfg.o
-    0x08001cb0   0x08001cb0   0x00000004   Data   RO          137    .rodata.TIM1_FREQ   sys_cfg.o
-    0x08001cb4   0x08001cb4   0x00000004   Data   RO          138    .rodata.TIM2_FREQ   sys_cfg.o
-    0x08001cb8   0x08001cb8   0x00000004   Data   RO          139    .rodata.TIM3_FREQ   sys_cfg.o
-    0x08001cbc   0x08001cbc   0x00000004   Data   RO          140    .rodata.TIM4_FREQ   sys_cfg.o
-    0x08001cc0   0x08001cc0   0x00000004   Data   RO          141    .rodata.TIM5_FREQ   sys_cfg.o
-    0x08001cc4   0x08001cc4   0x00000001   Data   RO          143    .rodata.pfm_mode    sys_cfg.o
-    0x08001cc5   0x08001cc5   0x00000003   PAD
-    0x08001cc8   0x08001cc8   0x00000020   Data   RO         2603    Region$$Table       anon$$obj.o
+    0x080007e0   0x080007e0   0x00000030   Code   RO            4    .text.__NVIC_EnableIRQ  main.o
+    0x08000810   0x08000810   0x00000042   Code   RO            6    .text.__NVIC_SetPriority  main.o
+    0x08000852   0x08000852   0x00000002   PAD
+    0x08000854   0x08000854   0x000000b2   Code   RO           60    .text.adc_init      adc.o
+    0x08000906   0x08000906   0x00000002   PAD
+    0x08000908   0x08000908   0x0000010c   Code   RO           68    .text.core_clock_init  core.o
+    0x08000a14   0x08000a14   0x00000022   Code   RO           78    .text.dma2_en       dma.o
+    0x08000a36   0x08000a36   0x00000002   PAD
+    0x08000a38   0x08000a38   0x0000011a   Code   RO           76    .text.dma2_init     dma.o
+    0x08000b52   0x08000b52   0x00000002   PAD
+    0x08000b54   0x08000b54   0x0000001a   Code   RO          160    .text.fuel_injector_disable  fuel_injector.o
+    0x08000b6e   0x08000b6e   0x00000002   PAD
+    0x08000b70   0x08000b70   0x0000001a   Code   RO          162    .text.fuel_injector_enable  fuel_injector.o
+    0x08000b8a   0x08000b8a   0x00000002   PAD
+    0x08000b8c   0x08000b8c   0x00000066   Code   RO          131    .text.fuel_pmp_set_pwm  fuel_pump.o
+    0x08000bf2   0x08000bf2   0x00000002   PAD
+    0x08000bf4   0x08000bf4   0x00000420   Code   RO            2    .text.main          main.o
+    0x08001014   0x08001014   0x0000015a   Code   RO           87    .text.pio_init      pio.o
+    0x0800116e   0x0800116e   0x00000002   PAD
+    0x08001170   0x08001170   0x0000005c   Code   RO           98    .text.tim_en        tim.o
+    0x080011cc   0x080011cc   0x00000404   Code   RO           96    .text.tim_init      tim.o
+    0x080015d0   0x080015d0   0x0000001a   Code   RO         2592    x$fpl$fpinit        fz_wm.l(fpinit.o)
+    0x080015ea   0x080015ea   0x00000002   PAD
+    0x080015ec   0x080015ec   0x000008c4   Data   RO          171    .rodata.ENGIN_CFG   engine_cfg.o
+    0x08001eb0   0x08001eb0   0x00000004   Data   RO          194    .rodata.FP_PWM_FREQ  sys_cfg.o
+    0x08001eb4   0x08001eb4   0x00000004   Data   RO          195    .rodata.FRP_HARD_FLOOR_CLAMP  sys_cfg.o
+    0x08001eb8   0x08001eb8   0x00000004   Data   RO          185    .rodata.HRDW_DEBOUNCE  sys_cfg.o
+    0x08001ebc   0x08001ebc   0x00000004   Data   RO          177    .rodata.M_air       phys_const.o
+    0x08001ec0   0x08001ec0   0x00000004   Data   RO          178    .rodata.R           phys_const.o
+    0x08001ec4   0x08001ec4   0x00000004   Data   RO          191    .rodata.TIM10_FREQ  sys_cfg.o
+    0x08001ec8   0x08001ec8   0x00000004   Data   RO          193    .rodata.TIM10_T_ON  sys_cfg.o
+    0x08001ecc   0x08001ecc   0x00000004   Data   RO          186    .rodata.TIM1_FREQ   sys_cfg.o
+    0x08001ed0   0x08001ed0   0x00000004   Data   RO          187    .rodata.TIM2_FREQ   sys_cfg.o
+    0x08001ed4   0x08001ed4   0x00000004   Data   RO          188    .rodata.TIM3_FREQ   sys_cfg.o
+    0x08001ed8   0x08001ed8   0x00000004   Data   RO          189    .rodata.TIM4_FREQ   sys_cfg.o
+    0x08001edc   0x08001edc   0x00000004   Data   RO          190    .rodata.TIM5_FREQ   sys_cfg.o
+    0x08001ee0   0x08001ee0   0x00000001   Data   RO          192    .rodata.pfm_mode    sys_cfg.o
+    0x08001ee1   0x08001ee1   0x00000003   PAD
+    0x08001ee4   0x08001ee4   0x00000004   Data   RO          196    .rodata.predicted_RPM_weight_factor  sys_cfg.o
+    0x08001ee8   0x08001ee8   0x00000020   Data   RO         2653    Region$$Table       anon$$obj.o
 
 
-    Execution Region ER_RW (Exec base: 0x20000000, Load base: 0x08001ce8, Size: 0x00000028, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_RW (Exec base: 0x20000000, Load base: 0x08001f08, Size: 0x00000028, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08001ce8   0x00000024   Data   RW           19    .data.fp_pid        main.o
-    0x20000024   0x08001d0c   0x00000001   Data   RW           18    .data.pds           main.o
+    0x20000000   0x08001f08   0x00000024   Data   RW           21    .data.fp_pid        main.o
+    0x20000024   0x08001f2c   0x00000001   Data   RW           20    .data.pds           main.o
 
 
-    Execution Region ER_ZI (Exec base: 0x20000028, Load base: 0x08001d10, Size: 0x00000a28, Max: 0xffffffff, ABSOLUTE)
+    Execution Region ER_ZI (Exec base: 0x20000028, Load base: 0x08001f30, Size: 0x00001238, Max: 0xffffffff, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000028        -       0x00000060   Zero   RW         2454    .bss                c_w.l(libspace.o)
-    0x20000088        -       0x0000000e   Zero   RW           21    .bss.adc_scan       main.o
-    0x20000096   0x08001d10   0x00000002   PAD
-    0x20000098        -       0x00000004   Zero   RW           22    .bss.crank_tmstp    main.o
-    0x2000009c        -       0x00000004   Zero   RW           26    .bss.dt             main.o
-    0x200000a0        -       0x00000020   Zero   RW           28    .bss.engine         main.o
-    0x200000c0        -       0x00000020   Zero   RW           33    .bss.et1_his        main.o
-    0x200000e0        -       0x00000020   Zero   RW           34    .bss.et2_his        main.o
-    0x20000100        -       0x00000100   Zero   RW           29    .bss.frp_his        main.o
-    0x20000200        -       0x00000001   Zero   RW           31    .bss.frp_rdy        main.o
-    0x20000201        -       0x00000001   Zero   RW           15    .bss.ft_id          main.o
-    0x20000202        -       0x00000001   Zero   RW           30    .bss.ft_rdy         main.o
-    0x20000203   0x08001d10   0x00000001   PAD
-    0x20000204        -       0x00000100   Zero   RW           32    .bss.iat_his        main.o
-    0x20000304        -       0x00000002   Zero   RW           25    .bss.loop_tmstp     main.o
-    0x20000306   0x08001d10   0x00000002   PAD
-    0x20000308        -       0x00000100   Zero   RW           27    .bss.map_his        main.o
-    0x20000408        -       0x00000020   Zero   RW           35    .bss.ot_his         main.o
-    0x20000428        -       0x00000001   Zero   RW           17    .bss.ss             main.o
-    0x20000429        -       0x00000001   Zero   RW           16    .bss.st_id          main.o
-    0x2000042a        -       0x00000002   Zero   RW           24    .bss.tps_default    main.o
-    0x2000042c        -       0x00000020   Zero   RW           23    .bss.tps_his        main.o
-    0x2000044c   0x08001d10   0x00000004   PAD
-    0x20000450        -       0x00000200   Zero   RW         2195    HEAP                startup_stm32f401xc.o
-    0x20000650        -       0x00000400   Zero   RW         2194    STACK               startup_stm32f401xc.o
+    0x20000028        -       0x00000060   Zero   RW         2504    .bss                c_w.l(libspace.o)
+    0x20000088        -       0x00000400   Zero   RW           29    .bss.RPM_rbfr       main.o
+    0x20000488        -       0x00000400   Zero   RW           31    .bss.RPMps_rbfr     main.o
+    0x20000888        -       0x0000000e   Zero   RW           34    .bss.adc_scan       main.o
+    0x20000896   0x08001f30   0x00000002   PAD
+    0x20000898        -       0x00000004   Zero   RW           13    .bss.crank_dt       main.o
+    0x2000089c        -       0x00000004   Zero   RW           35    .bss.crank_tmstp    main.o
+    0x200008a0        -       0x00000004   Zero   RW           39    .bss.dt             main.o
+    0x200008a4        -       0x00000020   Zero   RW           41    .bss.engine         main.o
+    0x200008c4        -       0x00000020   Zero   RW           43    .bss.et1_his        main.o
+    0x200008e4        -       0x00000020   Zero   RW           44    .bss.et2_his        main.o
+    0x20000904        -       0x00000100   Zero   RW           42    .bss.frp_his        main.o
+    0x20000a04        -       0x00000001   Zero   RW           47    .bss.frp_rdy        main.o
+    0x20000a05        -       0x00000001   Zero   RW           17    .bss.ft_id          main.o
+    0x20000a06        -       0x00000001   Zero   RW           46    .bss.ft_rdy         main.o
+    0x20000a07   0x08001f30   0x00000001   PAD
+    0x20000a08        -       0x00000100   Zero   RW           48    .bss.iat_his        main.o
+    0x20000b08        -       0x00000002   Zero   RW           38    .bss.loop_tmstp     main.o
+    0x20000b0a   0x08001f30   0x00000002   PAD
+    0x20000b0c        -       0x00000100   Zero   RW           40    .bss.map_his        main.o
+    0x20000c0c        -       0x00000020   Zero   RW           45    .bss.ot_his         main.o
+    0x20000c2c        -       0x00000004   Zero   RW           33    .bss.predicted_RPM  main.o
+    0x20000c30        -       0x00000004   Zero   RW           12    .bss.prev_crank_tmstp  main.o
+    0x20000c34        -       0x00000001   Zero   RW           30    .bss.rpm_id         main.o
+    0x20000c35        -       0x00000001   Zero   RW           32    .bss.rpmps_id       main.o
+    0x20000c36        -       0x00000001   Zero   RW           19    .bss.ss             main.o
+    0x20000c37        -       0x00000001   Zero   RW           18    .bss.st_id          main.o
+    0x20000c38        -       0x00000002   Zero   RW           37    .bss.tps_default    main.o
+    0x20000c3a   0x08001f30   0x00000002   PAD
+    0x20000c3c        -       0x00000020   Zero   RW           36    .bss.tps_his        main.o
+    0x20000c5c   0x08001f30   0x00000004   PAD
+    0x20000c60        -       0x00000200   Zero   RW         2245    HEAP                startup_stm32f401xc.o
+    0x20000e60        -       0x00000400   Zero   RW         2244    STACK               startup_stm32f401xc.o
 
 
 ==============================================================================
@@ -4996,21 +5075,23 @@ Image component sizes
         60          0          0          0          0        331   average_16.o
        268          0          0          0          0       1762   core.o
        316          0          0          0          0       2770   dma.o
-         0          0       2240          0          0       1363   engine_cfg.o
+         0          0       2244          0          0       1379   engine_cfg.o
+        52          0          0          0          0       1412   fuel_injector.o
        102          0          0          0          0       1477   fuel_pump.o
         26          0          0          0          0        349   linear_interpolation_1d.o
-      1288         16          0         37        959       7330   main.o
+      1762         24          0         37       3021       8057   main.o
+         0          0          8          0          0        342   phys_const.o
        162          0          0          0          0        495   pid.o
        346          0          0          0          0       1718   pio.o
         64         26        404          0       1536        880   startup_stm32f401xc.o
-         0          0         41          0          0        833   sys_cfg.o
+         0          0         45          0          0        878   sys_cfg.o
         18          0          0          0          0       2808   system_stm32f4xx.o
       1120          8          0          0          0       2266   tim.o
 
     ----------------------------------------------------------------------
-      4324         50       2720         40       2504      26678   Object Totals
+      4852         58       2736         40       4568      29220   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-        22          0          3          3          9          0   (incl. Padding)
+        24          0          3          3         11          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -5059,15 +5140,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-      4680         66       2720         40       2600      27150   Grand Totals
-      4680         66       2720         40       2600      27150   ELF Image Totals
-      4680         66       2720         40          0          0   ROM Totals
+      5208         74       2736         40       4664      29672   Grand Totals
+      5208         74       2736         40       4664      29672   ELF Image Totals
+      5208         74       2736         40          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                 7400 (   7.23kB)
-    Total RW  Size (RW Data + ZI Data)              2640 (   2.58kB)
-    Total ROM Size (Code + RO Data + RW Data)       7440 (   7.27kB)
+    Total RO  Size (Code + RO Data)                 7944 (   7.76kB)
+    Total RW  Size (RW Data + ZI Data)              4704 (   4.59kB)
+    Total ROM Size (Code + RO Data + RW Data)       7984 (   7.80kB)
 
 ==============================================================================
 

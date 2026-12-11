@@ -13,6 +13,8 @@
 ".\objects\polynominal_quintec.o"
 ".\objects\fuel_pump.o"
 ".\objects\pid.o"
+".\objects\3d_table_lookup.o"
+".\objects\fuel_injector.o"
 ".\objects\engine_cfg.o"
 ".\objects\phys_const.o"
 ".\objects\sys_cfg.o"

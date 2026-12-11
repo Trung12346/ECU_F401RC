@@ -454,6 +454,16 @@
               <FileType>2</FileType>
               <FilePath>.\src\cm4_algo\pid.S</FilePath>
             </File>
+            <File>
+              <FileName>3d_table_lookup.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\src\software_utils\3d_table_lookup.c</FilePath>
+            </File>
+            <File>
+              <FileName>fuel_injector.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\src\engine\fuel_injector.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -528,6 +538,16 @@
               <FileName>fuel_pump.h</FileName>
               <FileType>5</FileType>
               <FilePath>.\inc\fuel_pump.h</FilePath>
+            </File>
+            <File>
+              <FileName>3d_table_lookup.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\inc\3d_table_lookup.h</FilePath>
+            </File>
+            <File>
+              <FileName>fuel_injector.h</FileName>
+              <FileType>5</FileType>
+              <FilePath>.\inc\fuel_injector.h</FilePath>
             </File>
           </Files>
         </Group>

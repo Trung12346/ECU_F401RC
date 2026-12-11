@@ -26,6 +26,8 @@ extern const float TIM10_T_ON;
 extern const float FP_PWM_FREQ;
 extern const float FRP_HARD_FLOOR_CLAMP;
 
+extern const float FI_PWM_FREQ;
+
 extern const float predicted_RPM_weight_factor;
 
 #endif
