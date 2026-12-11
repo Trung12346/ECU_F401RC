@@ -1,3 +1,6 @@
+#ifndef TD_TABLE_LOOKUP_H
+#define TD_TABLE_LOOKUP_H
+
 #include <stdint.h>
 
 typedef struct
@@ -18,3 +21,5 @@ extern float threed_tbl_look_up(float **tbl, float *rlkup, float *clkup, uint8_t
 extern float VE_cal(LkUpHis_t *his, LkUpRef_t ref);
 
 extern float AFR_cal(LkUpHis_t *his, LkUpRef_t ref);
+
+#endif

@@ -14,6 +14,7 @@
 #include "fuel_pump.h"
 #include "3d_table_lookup.h"
 #include "fuel_injector.h"
+#include "ignition.h"
 
 volatile uint16_t adc_scan[7];
 volatile uint32_t crank_tmstp;
@@ -146,11 +147,11 @@ int main()
 			fuel_pmp_set_pwm(fp_pid.output);
 		}
 		
-		engine.TPS = avg_16(tps_his);
+		//engine.TPS = avg_16(tps_his);
 		//engine.IAT = avg_16(iat_his);
-		engine.ET1 = avg_16(et1_his);
-		engine.ET2 = avg_16(et2_his);
-		engine.OT = avg_16(ot_his);
+		//engine.ET1 = avg_16(et1_his);
+		//engine.ET2 = avg_16(et2_his);
+		//engine.OT = avg_16(ot_his);
 
 		
 		
@@ -237,6 +238,12 @@ void DMA2_Stream4_IRQHandler()
 		RPM_rbfr[rpm_id] = engine.RPM;
 		
 		//ignition
+		ignition_spkplg_set
+		(
+			lerp_1d(ENGIN_CFG.IGT_MIN_RPM, ENGIN_CFG.IGT_MAX_RPM, ENGIN_CFG.IGT_MIN_OFST, ENGIN_CFG.IGT_MAX_OFST, engine.RPM),
+			crank_tmstp,
+			engine.RPM
+		);
 		
 		rpm_id++;
 		rpmps_id++;
