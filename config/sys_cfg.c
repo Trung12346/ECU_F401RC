@@ -17,3 +17,11 @@ const float FRP_HARD_FLOOR_CLAMP = 420.0f; //force shutdown fuel pump if pressur
 const float FI_PWM_FREQ = 100.0f;
 
 const float predicted_RPM_weight_factor = 0.5;
+
+//magic constants for IAT sensor voltage to temp in Kelvin conversion
+const float PQ_IAT_a = -0.5154f;
+const float PQ_IAT_b = 6.8819f;
+const float PQ_IAT_c = -36.6707f;
+const float PQ_IAT_d = 98.1248f;
+const float PQ_IAT_e = -156.5916f;
+const float PQ_IAT_f = 451.0545f;

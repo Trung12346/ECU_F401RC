@@ -30,4 +30,11 @@ extern const float FI_PWM_FREQ;
 
 extern const float predicted_RPM_weight_factor;
 
+extern const float PQ_IAT_a;
+extern const float PQ_IAT_b;
+extern const float PQ_IAT_c;
+extern const float PQ_IAT_d;
+extern const float PQ_IAT_e;
+extern const float PQ_IAT_f;
+
 #endif

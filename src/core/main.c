@@ -15,6 +15,7 @@
 #include "3d_table_lookup.h"
 #include "fuel_injector.h"
 #include "ignition.h"
+#include "polynomial.h"
 
 volatile uint16_t adc_scan[7];
 volatile uint32_t crank_tmstp;
@@ -148,7 +149,8 @@ int main()
 		}
 		
 		//engine.TPS = avg_16(tps_his);
-		//engine.IAT = avg_16(iat_his);
+		float iat_v = adc2v_3d247(avg_16(iat_his));
+		engine.IAT = polynomial_quintic(PQ_IAT_a, PQ_IAT_b, PQ_IAT_c, PQ_IAT_d, PQ_IAT_e, PQ_IAT_f, iat_v);
 		//engine.ET1 = avg_16(et1_his);
 		//engine.ET2 = avg_16(et2_his);
 		//engine.OT = avg_16(ot_his);
